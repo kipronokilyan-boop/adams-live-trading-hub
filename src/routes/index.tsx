@@ -1,5 +1,7 @@
 import { useState, type CSSProperties } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { useAuthSession, useSignOut } from "@/components/auth-session";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
 
 export const Route = createFileRoute("/")({
@@ -210,7 +212,7 @@ function Index() {
                     <h2 className={"\x74ext-4xl \x66ont-bold text-white mb-6"}>Ready to Start Trading?</h2>
                     <p className={"\x74ext-xl \x74ext-slate-300 mb-8 [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Join thousands of successful traders and start your journey today</p>
                     <div className={"flex flex-col \x73m:\x66lex-row [&]:justify-center [gap:1rem]"}>
-                      <button className={"\x70x-4 \x70y-2 rounded-lg \x66ont-medium \x74ransition-all w-full \x73m:\x77-auto \x62g-gradient-to-r \x66rom-blue-500 \x74o-purple-600 \x68over:\x66rom-blue-600 \x68over:\x74o-purple-700 \x74ransform \x68over:\x73cale-105 \x74ransition-all \x64uration-300 text-white \x73hadow-lg [box-shadow:var(--tw-ring-offset-shadow,0_0_#0000),var(--tw-ring-shadow,0_0_#0000),var(--tw-shadow)] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>Create Free Account</button>
+                      <AccountAction className={"\x70x-4 \x70y-2 rounded-lg \x66ont-medium \x74ransition-all w-full \x73m:\x77-auto \x62g-gradient-to-r \x66rom-blue-500 \x74o-purple-600 \x68over:\x66rom-blue-600 \x68over:\x74o-purple-700 \x74ransform \x68over:\x73cale-105 \x74ransition-all \x64uration-300 text-white \x73hadow-lg [box-shadow:var(--tw-ring-offset-shadow,0_0_#0000),var(--tw-ring-shadow,0_0_#0000),var(--tw-shadow)] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} destination="signup" />
                       <button className={"\x70x-4 \x70y-2 rounded-lg \x66ont-medium \x74ransition-all w-full \x73m:\x77-auto text-white \x62order-2 \x62order-white/\x320 \x68over:\x62g-white/\x310 \x68over:\x62order-white/\x340 \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>Learn More</button>
                     </div>
                   </div>
@@ -267,8 +269,8 @@ function ImportedHeader() {
               </svg>
             </button>
             <div className={"hidden \x6dd:\x66lex \x73pace-x-3 [&]:items-center"}>
-              <button className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none text-gray-600 \x68over:\x74ext-gray-900 \x68over:\x62g-gray-100 \x66ocus:\x72ing-gray-500 \x64ark:\x74ext-slate-300 \x64ark:\x68over:\x62g-slate-800 \x64ark:\x68over:\x74ext-white \x70x-3.\x35 \x70y-2 \x74ext-sm [&]:items-center [&]:justify-center [&]:min-h-[42px] [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="button" tabIndex={0}>Sign In</button>
-              <button className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none \x62g-blue-600 text-white \x73hadow-sm \x73hadow-blue-900/\x320 \x68over:\x62g-blue-700 \x68over:\x73hadow-md \x66ocus:\x72ing-blue-500 \x70x-3.\x35 \x70y-2 \x74ext-sm [&]:items-center [&]:justify-center [&]:min-h-[42px] [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="button" tabIndex={0}>Get Started</button>
+              <AccountAction className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none text-gray-600 \x68over:\x74ext-gray-900 \x68over:\x62g-gray-100 \x66ocus:\x72ing-gray-500 \x64ark:\x74ext-slate-300 \x64ark:\x68over:\x62g-slate-800 \x64ark:\x68over:\x74ext-white \x70x-3.\x35 \x70y-2 \x74ext-sm [&]:items-center [&]:justify-center [&]:min-h-[42px] [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="button" tabIndex={0} destination="login" />
+              <AccountAction className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none \x62g-blue-600 text-white \x73hadow-sm \x73hadow-blue-900/\x320 \x68over:\x62g-blue-700 \x68over:\x73hadow-md \x66ocus:\x72ing-blue-500 \x70x-3.\x35 \x70y-2 \x74ext-sm [&]:items-center [&]:justify-center [&]:min-h-[42px] [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="button" tabIndex={0} destination="signup" />
             </div>
             <button className={"\x6dd:\x68idden p-2 text-gray-600 \x64ark:\x74ext-gray-300 \x68over:\x74ext-blue-600 \x64ark:\x68over:\x74ext-blue-400 \x68over:\x62g-gray-100 \x64ark:\x68over:\x62g-slate-800 rounded-lg \x74ransition-all \x64uration-200 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} aria-label="Toggle mobile menu" aria-expanded={menuOpen} tabIndex={0} onClick={() => setMenuOpen((o) => !o)}>
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -282,8 +284,8 @@ function ImportedHeader() {
             <a href="/about" className="block px-4 py-3 no-underline text-gray-600 rounded-md hover:bg-gray-100 hover:text-blue-600">About</a>
             <a href="/contact" className="block px-4 py-3 no-underline text-gray-600 rounded-md hover:bg-gray-100 hover:text-blue-600">Contact</a>
             <div className="mt-2 border-t border-gray-200 pt-3 flex flex-col gap-2">
-              <button type="button" className="w-full py-2 text-sm font-medium text-gray-600 rounded-xl hover:bg-gray-100">Sign In</button>
-              <button type="button" className="w-full py-2.5 text-sm font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700">Get Started</button>
+              <AccountAction type="button" className="w-full py-2 text-sm font-medium text-gray-600 rounded-xl hover:bg-gray-100" destination="login" />
+              <AccountAction type="button" className="w-full py-2.5 text-sm font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700" destination="signup" />
             </div>
           </div>
         )}
@@ -302,7 +304,7 @@ function ImportedSectionGainwiseFXAITradingPlatform() {
             <h1 className={"\x74ext-5xl \x6cg:\x74ext-7xl \x66ont-bold text-white \x6ceading-tight"}>GainwiseFX<span className={"\x62g-gradient-to-r \x66rom-blue-400 \x74o-purple-400 bg-clip-text [color:transparent]"}> AI Trading Platform</span></h1>
             <p className={"\x74ext-xl \x74ext-slate-300 \x6ceading-relaxed [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Join millions of traders worldwide on the most trusted cryptocurrency exchange platform. Start your trading journey with advanced tools and unmatched security.</p>
             <div className={"flex flex-col \x73m:\x66lex-row [gap:1rem]"}>
-              <button className={"\x70x-4 \x70y-2 rounded-lg \x66ont-medium \x74ransition-all w-full \x73m:\x77-auto \x62g-gradient-to-r \x66rom-blue-500 \x74o-purple-600 \x68over:\x66rom-blue-600 \x68over:\x74o-purple-700 text-white \x74ransform \x68over:\x73cale-105 \x74ransition-all \x64uration-300 \x73hadow-lg [box-shadow:var(--tw-ring-offset-shadow,0_0_#0000),var(--tw-ring-shadow,0_0_#0000),var(--tw-shadow)] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>Start Trading Now</button>
+              <AccountAction className={"\x70x-4 \x70y-2 rounded-lg \x66ont-medium \x74ransition-all w-full \x73m:\x77-auto \x62g-gradient-to-r \x66rom-blue-500 \x74o-purple-600 \x68over:\x66rom-blue-600 \x68over:\x74o-purple-700 text-white \x74ransform \x68over:\x73cale-105 \x74ransition-all \x64uration-300 \x73hadow-lg [box-shadow:var(--tw-ring-offset-shadow,0_0_#0000),var(--tw-ring-shadow,0_0_#0000),var(--tw-shadow)] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} destination="signup" />
               <button className={"\x70x-4 \x70y-2 rounded-lg \x66ont-medium \x74ransition-all w-full \x73m:\x77-auto text-white \x62order-2 \x62order-white/\x320 \x68over:\x62g-white/\x310 \x68over:\x62order-white/\x340 \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>Try Smart Practice</button>
             </div>
           </div>
@@ -769,4 +771,16 @@ function ImportedFooter() {
       </div>
     </footer>
   );
+}
+
+function AccountAction({ destination, className }: { destination: 'login' | 'signup'; className?: string; type?: string; tabIndex?: number }) {
+ const { user } = useAuthSession();
+ const navigate = useNavigate();
+ const signOut = useSignOut();
+ const [error, setError] = useState('');
+ const text = user ? destination === 'login' ? 'Sign Out' : 'My Account' : destination === 'login' ? 'Sign In' : 'Get Started';
+ return <span><Button variant="ghost" className={className} onClick={async () => {
+   try { if (user && destination === 'login') await signOut(); else await navigate({ to: user ? '/account' : destination === 'login' ? '/login' : '/signup' }); }
+   catch { setError('Unable to continue. Please try again.'); }
+ }}>{text}</Button>{error && <span role="alert">{error}</span>}</span>;
 }
