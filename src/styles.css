@@ -246,3 +246,45 @@
   main > section:nth-child(6) .w-5\/12 h3 { font-size: 16px; }
   main > section:nth-child(6) .w-5\/12 p { font-size: 14px; }
 }
+
+/* NovexTrade signed-in app */
+:root {
+  --app-bg: oklch(0.985 0.003 250);
+  --app-card: oklch(1 0 0);
+  --app-text: oklch(0.21 0.03 265);
+  --app-muted: oklch(0.55 0.03 257);
+  --app-border: oklch(0.92 0.01 255);
+  --app-soft: oklch(0.97 0.006 250);
+  --app-accent: oklch(0.72 0.13 215);
+  --app-accent-soft: oklch(0.95 0.04 210);
+  --app-brand: oklch(0.55 0.22 275);
+  --app-up: oklch(0.65 0.17 155);
+  --app-down: oklch(0.62 0.21 25);
+  --app-warn: oklch(0.75 0.16 70);
+  --app-violet: oklch(0.58 0.22 295);
+  --app-ink: oklch(0.18 0.04 255);
+  --app-ink-text: oklch(0.97 0.01 250);
+  --app-ink-muted: oklch(0.72 0.03 250);
+  --app-hero: linear-gradient(110deg, oklch(0.22 0.05 230), oklch(0.16 0.04 260) 55%, oklch(0.22 0.05 225));
+}
+@theme inline {
+  --color-app-bg: var(--app-bg);
+  --color-app-card: var(--app-card);
+  --color-app-text: var(--app-text);
+  --color-app-muted: var(--app-muted);
+  --color-app-border: var(--app-border);
+  --color-app-soft: var(--app-soft);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-soft: var(--app-accent-soft);
+  --color-app-brand: var(--app-brand);
+  --color-app-up: var(--app-up);
+  --color-app-down: var(--app-down);
+  --color-app-warn: var(--app-warn);
+  --color-app-violet: var(--app-violet);
+  --color-app-ink: var(--app-ink);
+  --color-app-ink-text: var(--app-ink-text);
+  --color-app-ink-muted: var(--app-ink-muted);
+}
+.app-hero { background: var(--app-hero); color: var(--app-ink-text); }
+.app-card { background: var(--app-card); border: 1px solid var(--app-border); border-radius: 1rem; box-shadow: 0 1px 3px color-mix(in oklab, var(--app-text) 6%, transparent); }
+.app-label { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--app-muted); }

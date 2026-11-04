@@ -27,7 +27,7 @@ export function AccountForm({ mode }: { mode: AccountMode }) {
       if (isRecovery) sessionStorage.setItem('novextrade-recovery', 'true');
       setRecovery(isRecovery || sessionStorage.getItem('novextrade-recovery') === 'true');
     }
-    if (!loading && user && (mode === 'login' || mode === 'signup')) void navigate({ to: '/account', replace: true });
+    if (!loading && user && (mode === 'login' || mode === 'signup')) void navigate({ to: '/dashboard', replace: true });
   }, [user, loading, mode, navigate]);
   const update = (key: keyof typeof values, value: string | boolean) => setValues(previous => ({ ...previous, [key]: value }));
   async function social(provider: 'google' | 'apple') {
@@ -35,7 +35,7 @@ export function AccountForm({ mode }: { mode: AccountMode }) {
     try {
       const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/login` });
       if (result.error) throw result.error;
-      if (!result.redirected) await navigate({ to: '/account' });
+      if (!result.redirected) await navigate({ to: '/dashboard' });
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to sign in. Please try again.'); }
     finally { setBusy(false); }
   }
@@ -51,13 +51,13 @@ export function AccountForm({ mode }: { mode: AccountMode }) {
         const { data, error: signupError } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/login`, data: profile } });
         if (signupError) throw signupError;
         if (signupNeedsConfirmation(data.session)) setMessage('Check your email to confirm your account, then sign in.');
-        else await navigate({ to: '/account' });
+        else await navigate({ to: '/dashboard' });
       } else if (mode === 'login') {
         const parsed = loginSchema.safeParse(values);
         if (!parsed.success) throw new Error('Enter a valid email and password.');
         const { error: loginError } = await supabase.auth.signInWithPassword(parsed.data);
         if (loginError) throw loginError;
-        await navigate({ to: '/account' });
+        await navigate({ to: '/dashboard' });
       } else if (mode === 'forgot') {
         const email = loginSchema.shape.email.safeParse(values.email);
         if (!email.success) throw new Error('Enter a valid email address.');
