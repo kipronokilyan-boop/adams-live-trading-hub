@@ -13,7 +13,7 @@ const nav = [
 export function useDisplayName() {
   const { user } = useAuthSession();
   const m = (user?.user_metadata ?? {}) as Record<string, string>;
-  const name = [m.first_name, m.last_name].filter(Boolean).join(' ');
+  const name = [m['first_name'], m['last_name']].filter(Boolean).join(' ');
   return name || user?.email?.split('@')[0] || 'Trader';
 }
 
