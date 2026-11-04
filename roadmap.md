@@ -1,7 +1,9 @@
 # About, Contact, and NovexTrade
-- [ ] Import and carefully compare the original About and Contact pages.
-- [ ] Rename the site NovexTrade across all pages and account screens.
-- [ ] Verify navigation and appearance on desktop and phone.
+- [ ] Remove signup email confirmation: user must enable Auto-confirm email in Auth settings; current unrelated security settings could not be read safely.
+- [x] Import and carefully compare the original About and Contact pages.
+- [x] Rename the site NovexTrade across all pages and account screens.
+- [x] Verify navigation and appearance on desktop and phone.
+- [ ] Connect message delivery, live chat, and newsletter: presentation copied only; delivery services are not configured.
 
 # Signup and signin
 - [x] Match original account fields and styling from available website source.
