@@ -152,8 +152,18 @@
   --site-import-background: oklch(1 0 0);
   --foreground: oklch(0.2795 0.03685 260.03);
   --site-import-foreground: oklch(0.2795 0.03685 260.03);
-  --border: oklch(1 0 0 / 0.3);
-  --site-import-border: oklch(1 0 0 / 0.3);
+  --primary: oklch(0.80035 0.18206 151.71);
+  --site-import-primary: oklch(0.80035 0.18206 151.71);
+  --primary-foreground: oklch(0.145 0 0);
+  --site-import-primary-foreground: oklch(0.145 0 0);
+  --accent: oklch(0.71063 0.16615 22.22);
+  --site-import-accent: oklch(0.71063 0.16615 22.22);
+  --border: oklch(0.3717 0.03916 257.29 / 0.5);
+  --site-import-border: oklch(0.3717 0.03916 257.29 / 0.5);
+  --muted-foreground: oklch(0.71366 0.01918 261.32);
+  --site-import-muted-foreground: oklch(0.71366 0.01918 261.32);
+  --card: oklch(1 0 0 / 0.2);
+  --site-import-card: oklch(1 0 0 / 0.2);
 }
 /* Design tokens captured from the imported site, registered as Tailwind
    utilities (bg-<name>, text-<name>, font-<name>). var() values live in
@@ -162,7 +172,12 @@
   --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   --color-site-import-background: var(--site-import-background);
   --color-site-import-foreground: var(--site-import-foreground);
+  --color-site-import-primary: var(--site-import-primary);
+  --color-site-import-primary-foreground: var(--site-import-primary-foreground);
+  --color-site-import-accent: var(--site-import-accent);
   --color-site-import-border: var(--site-import-border);
+  --color-site-import-muted-foreground: var(--site-import-muted-foreground);
+  --color-site-import-card: var(--site-import-card);
 }
 @theme reference {
   --color-bright-blue: #3b82f6;
@@ -173,6 +188,9 @@
   --color-info-purple: #8b5cf6;
   --color-light-gray: #f8fafc;
   --color-medium-gray: #64748b;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-primary-light: #dbeafe;
   --color-pure-white: #ffffff;
   --color-success-green: #10b981;
   --color-warning-orange: #f59e0b;
