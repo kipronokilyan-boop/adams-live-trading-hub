@@ -279,8 +279,8 @@ function ImportedHeader() {
         </div>
         {menuOpen && (
           <div className="md:hidden border-t border-gray-200 py-3">
-            <a href="/about" className="block px-4 py-3 text-gray-600 rounded-md hover:bg-gray-100 hover:text-blue-600">About</a>
-            <a href="/contact" className="block px-4 py-3 text-gray-600 rounded-md hover:bg-gray-100 hover:text-blue-600">Contact</a>
+            <a href="/about" className="block px-4 py-3 no-underline text-gray-600 rounded-md hover:bg-gray-100 hover:text-blue-600">About</a>
+            <a href="/contact" className="block px-4 py-3 no-underline text-gray-600 rounded-md hover:bg-gray-100 hover:text-blue-600">Contact</a>
             <div className="mt-2 border-t border-gray-200 pt-3 flex flex-col gap-2">
               <button type="button" className="w-full py-2 text-sm font-medium text-gray-600 rounded-xl hover:bg-gray-100">Sign In</button>
               <button type="button" className="w-full py-2.5 text-sm font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700">Get Started</button>
