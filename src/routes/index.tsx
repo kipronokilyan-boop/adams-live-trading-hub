@@ -773,12 +773,12 @@ function ImportedFooter() {
   );
 }
 
-function AccountAction({ destination, className }: { destination: 'login' | 'signup'; className?: string; type?: string; tabIndex?: number }) {
+function AccountAction({ destination, className, label }: { destination: 'login' | 'signup'; className?: string; type?: string; tabIndex?: number; label?: string }) {
  const { user } = useAuthSession();
  const navigate = useNavigate();
  const signOut = useSignOut();
  const [error, setError] = useState('');
- const text = user ? destination === 'login' ? 'Sign Out' : 'My Account' : destination === 'login' ? 'Sign In' : 'Get Started';
+ const text = user ? destination === 'login' ? 'Sign Out' : 'My Account' : label ?? (destination === 'login' ? 'Sign In' : 'Get Started');
  return <span><Button variant="ghost" className={className} onClick={async () => {
    try { if (user && destination === 'login') await signOut(); else await navigate({ to: user ? '/account' : destination === 'login' ? '/login' : '/signup' }); }
    catch { setError('Unable to continue. Please try again.'); }

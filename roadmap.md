@@ -1,5 +1,5 @@
 # Signup and signin
-- [ ] Match the original account forms.
-- [ ] Connect email signup, confirmation, signin, and signout.
-- [ ] Store each user's profile privately.
-- [ ] Verify account flows and mobile layout.
+- [x] Match original account fields and styling from available website source.
+- [x] Connect email signup, confirmation, signin, and signout.
+- [x] Store each user's profile privately.
+- [ ] Complete confirmed-account signin and profile readback: requires a real confirmed account; test-account creation is unavailable.
