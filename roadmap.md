@@ -1,3 +1,8 @@
+# About, Contact, and NovexTrade
+- [ ] Import and carefully compare the original About and Contact pages.
+- [ ] Rename the site NovexTrade across all pages and account screens.
+- [ ] Verify navigation and appearance on desktop and phone.
+
 # Signup and signin
 - [x] Match original account fields and styling from available website source.
 - [x] Connect email signup, confirmation, signin, and signout.

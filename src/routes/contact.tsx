@@ -1,0 +1,633 @@
+import type { CSSProperties } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import capturedCSS from "../styles/pages/contact.css?raw";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({ meta: [{ title: "GainwiseFX | Advanced AI Trading Platform" }] }),
+  staticData: { importedDocument: { html: { "className": "\x66ont-medium", "lang": "en", "style": { "--color-primary": "#3b82f6", "--color-primary-hover": "#2563eb", "--color-primary-light": "#dbeafe", "--gradient-primary": "from-blue-600 to-blue-700" } as import("react").CSSProperties }, body: {  } } },
+  component: Index,
+});
+
+function Index() {
+  return (
+    <>
+      <style>{capturedCSS}</style>
+      <div id="root">
+        <div className={"\x62g-gray-50 \x64ark:\x62g-slate-900 \x74ransition-colors \x64uration-300 [min-height:100vh] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+          <div className={"flex flex-col \x62g-gradient-to-br \x66rom-slate-900 \x76ia-blue-900 \x74o-slate-900 [min-height:100vh]"}>
+            <ImportedHeader />
+            <main className={"[&]:flex-1"}>
+              <section className={"\x70y-20 [&]:relative [overflow:hidden]"}>
+                <div className={"\x62g-gradient-to-r \x66rom-blue-600/\x320 \x74o-purple-600/\x320 [&]:absolute [inset:0px]"} />
+                <div className={"max-w-7xl \x6dx-auto \x70x-4 \x73m:\x70x-6 \x6cg:\x70x-8 [&]:relative [&]:text-center"}>
+                  <div style={{ opacity: "1", transform: "none" }}>
+                    <h1 className={"\x74ext-5xl \x6cg:\x74ext-6xl \x66ont-bold text-white mb-6"}>Get in<span className={"\x62g-gradient-to-r \x66rom-blue-400 \x74o-purple-400 bg-clip-text [color:transparent]"}> Touch</span></h1>
+                    <p className={"\x74ext-xl \x74ext-slate-300 \x6dx-auto mb-8 [color:rgb(203_213_225/var(--tw-text-opacity,1))] [max-width:48rem]"}>Have questions about trading, need technical support, or want to learn more about our platform? We're here to help you succeed in your trading journey.</p>
+                  </div>
+                </div>
+              </section>
+              <ImportedSectionHowCanWeHelp />
+              <ImportedSection />
+              <ImportedSectionFrequentlyAskedQuestions />
+            </main>
+            <ImportedFooter />
+          </div>
+          <div className={"bottom-4 right-4 z-[120] \x73m:\x62ottom-6 \x73m:\x72ight-6 [&]:fixed"}>
+            <button className={"group flex h-16 w-16 rounded-[1.7rem] \x62order \x62order-cyan-300/\x340 \x62g-gradient-to-br \x66rom-sky-400 \x76ia-cyan-400 \x74o-blue-500 text-white \x73hadow-[\x30_18px_45px_rgba(\x314,\x3165,\x3233,\x30.\x334)] \x74ransition \x64uration-300 \x68over:\x2dtranslate-y-1 [&]:items-center [&]:justify-center normal-case [box-shadow:var(--tw-ring-offset-shadow,0_0_#0000),var(--tw-ring-shadow,0_0_#0000),var(--tw-shadow)] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="button" aria-label="Open support chat">
+              <svg className={"h-7 w-7 \x74ransition-transform \x64uration-300 \x67roup-hover:\x73cale-110 [transition-property:transform] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function ImportedHeader() {
+  return (
+    <header className={"\x62g-white \x64ark:\x62g-slate-900 \x73hadow-lg \x62order-b \x62order-gray-200 \x64ark:\x62order-slate-700 \x73ticky [&]:sticky [top:0px] [z-index:40]"}>
+      <nav className={"max-w-7xl \x6dx-auto \x70x-4 \x73m:\x70x-6 \x6cg:\x70x-8"}>
+        <div className={"flex h-16 [&]:items-center [&]:justify-between"}>
+          <div className={"flex [&]:items-center"} tabIndex={0}>
+            <a className={"flex \x73pace-x-2 [&]:items-center [text-decoration:inherit]"} href="/">
+              <div className={"w-8 h-8 \x62g-gradient-to-r \x66rom-blue-600 \x74o-purple-600 rounded-lg flex [&]:items-center [&]:justify-center"}>
+                <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <span className={"\x74ext-xl \x66ont-bold text-gray-900 \x64ark:\x74ext-white"}>GainwiseFX</span>
+            </a>
+          </div>
+          <div className={"hidden \x6dd:\x66lex \x73pace-x-6 [&]:items-center"}>
+            <div tabIndex={0}>
+              <a className={"flex \x73pace-x-2 \x70x-3 \x70y-2 rounded-md \x74ext-sm \x66ont-medium \x74ransition-colors \x64uration-200 text-gray-600 \x64ark:\x74ext-gray-300 \x68over:\x74ext-blue-600 \x64ark:\x68over:\x74ext-blue-400 [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/about">
+                <span>About</span>
+              </a>
+            </div>
+            <div tabIndex={0}>
+              <a className={"flex \x73pace-x-2 \x70x-3 \x70y-2 rounded-md \x74ext-sm \x66ont-medium \x74ransition-colors \x64uration-200 text-blue-600 \x64ark:\x74ext-blue-400 \x62g-blue-50 \x64ark:\x62g-blue-900/\x320 [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="#">
+                <span>Contact</span>
+              </a>
+            </div>
+          </div>
+          <div className={"flex \x73pace-x-4 [&]:items-center"}>
+            <button className={"p-2 text-gray-600 \x64ark:\x74ext-gray-300 \x68over:\x74ext-blue-600 \x64ark:\x68over:\x74ext-blue-400 \x68over:\x62g-gray-100 \x64ark:\x68over:\x62g-slate-800 rounded-lg \x74ransition-all \x64uration-200 normal-case [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} aria-label="Toggle theme" tabIndex={0}>
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </button>
+            <div className={"hidden \x6dd:\x66lex \x73pace-x-3 [&]:items-center"}>
+              <button className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none text-gray-600 \x68over:\x74ext-gray-900 \x68over:\x62g-gray-100 \x66ocus:\x72ing-gray-500 \x64ark:\x74ext-slate-300 \x64ark:\x68over:\x62g-slate-800 \x64ark:\x68over:\x74ext-white \x70x-3.\x35 \x70y-2 \x74ext-sm [&]:items-center [&]:justify-center [&]:min-h-[42px] normal-case [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="button" tabIndex={0}>Sign In</button>
+              <button className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none \x62g-blue-600 text-white \x73hadow-sm \x73hadow-blue-900/\x320 \x68over:\x62g-blue-700 \x68over:\x73hadow-md \x66ocus:\x72ing-blue-500 \x70x-3.\x35 \x70y-2 \x74ext-sm [&]:items-center [&]:justify-center [&]:min-h-[42px] normal-case [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="button" tabIndex={0}>Get Started</button>
+            </div>
+            <button className={"\x6dd:\x68idden p-2 text-gray-600 \x64ark:\x74ext-gray-300 \x68over:\x74ext-blue-600 \x64ark:\x68over:\x74ext-blue-400 \x68over:\x62g-gray-100 \x64ark:\x68over:\x62g-slate-800 rounded-lg \x74ransition-all \x64uration-200 normal-case [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} aria-label="Toggle mobile menu" tabIndex={0}>
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+function ImportedSectionHowCanWeHelp() {
+  return (
+    <section className={"\x70y-16 \x62g-slate-800/\x330 \x62ackdrop-blur-sm"}>
+      <div className={"max-w-7xl \x6dx-auto \x70x-4 \x73m:\x70x-6 \x6cg:\x70x-8"}>
+        <div className={"mb-12 [&]:text-center"}>
+          <h2 className={"\x74ext-3xl \x66ont-bold text-white mb-4"}>How Can We Help You?</h2>
+          <p className={"\x74ext-slate-300 [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Choose the best way to reach out to our team</p>
+        </div>
+        <div className={"grid \x6dd:\x67rid-cols-2 \x6cg:\x67rid-cols-4 [gap:1.5rem]"}>
+          <div className={"group \x68over:\x2dtranslate-y-2 \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} style={{ opacity: "1", transform: "none" }}>
+            <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 h-full \x62g-gradient-to-br \x66rom-slate-800/\x350 \x74o-slate-900/\x350 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x350 \x68over:\x62order-blue-500/\x350 \x68over:\x73hadow-xl \x68over:\x73hadow-blue-500/\x320 \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+              <div className={"p-6 [&]:text-center"}>
+                <div className={"inline-flex w-16 h-16 rounded-full \x62g-gradient-to-r \x66rom-blue-500 \x74o-cyan-500 mb-4 \x74ext-2xl \x67roup-hover:\x73cale-110 \x74ransition-transform \x64uration-300 \x73hadow-lg [&]:items-center [&]:justify-center [transition-property:transform] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>📧</div>
+                <h3 className={"\x74ext-lg \x66ont-semibold text-white mb-2 \x67roup-hover:\x74ext-blue-300 \x74ransition-colors [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>Email Support</h3>
+                <p className={"\x74ext-slate-300 \x74ext-sm mb-3 [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Get help from our support team</p>
+                <p className={"\x74ext-blue-400 \x66ont-medium mb-2 [color:rgb(96_165_250/var(--tw-text-opacity,1))]"}>support@gainwisefx.com</p>
+                <p className={"\x74ext-slate-400 \x74ext-xs [color:rgb(148_163_184/var(--tw-text-opacity,1))]"}>24/7 Response</p>
+              </div>
+            </div>
+          </div>
+          <div className={"group \x68over:\x2dtranslate-y-2 \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} style={{ opacity: "1", transform: "none" }}>
+            <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 h-full \x62g-gradient-to-br \x66rom-slate-800/\x350 \x74o-slate-900/\x350 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x350 \x68over:\x62order-blue-500/\x350 \x68over:\x73hadow-xl \x68over:\x73hadow-blue-500/\x320 \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+              <div className={"p-6 [&]:text-center"}>
+                <div className={"inline-flex w-16 h-16 rounded-full \x62g-gradient-to-r \x66rom-green-500 \x74o-emerald-500 mb-4 \x74ext-2xl \x67roup-hover:\x73cale-110 \x74ransition-transform \x64uration-300 \x73hadow-lg [&]:items-center [&]:justify-center [transition-property:transform] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>📞</div>
+                <h3 className={"\x74ext-lg \x66ont-semibold text-white mb-2 \x67roup-hover:\x74ext-blue-300 \x74ransition-colors [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>Phone Support</h3>
+                <p className={"\x74ext-slate-300 \x74ext-sm mb-3 [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Speak directly with our team</p>
+                <p className={"\x74ext-blue-400 \x66ont-medium mb-2 [color:rgb(96_165_250/var(--tw-text-opacity,1))]"}>+254 700 123 456</p>
+                <p className={"\x74ext-slate-400 \x74ext-xs [color:rgb(148_163_184/var(--tw-text-opacity,1))]"}>Mon-Fri, 8AM-6PM EAT</p>
+              </div>
+            </div>
+          </div>
+          <div className={"group \x68over:\x2dtranslate-y-2 \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} style={{ opacity: "1", transform: "none" }}>
+            <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 h-full \x62g-gradient-to-br \x66rom-slate-800/\x350 \x74o-slate-900/\x350 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x350 \x68over:\x62order-blue-500/\x350 \x68over:\x73hadow-xl \x68over:\x73hadow-blue-500/\x320 \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+              <div className={"p-6 [&]:text-center"}>
+                <div className={"inline-flex w-16 h-16 rounded-full \x62g-gradient-to-r \x66rom-purple-500 \x74o-pink-500 mb-4 \x74ext-2xl \x67roup-hover:\x73cale-110 \x74ransition-transform \x64uration-300 \x73hadow-lg [&]:items-center [&]:justify-center [transition-property:transform] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>💬</div>
+                <h3 className={"\x74ext-lg \x66ont-semibold text-white mb-2 \x67roup-hover:\x74ext-blue-300 \x74ransition-colors [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>Live Chat</h3>
+                <p className={"\x74ext-slate-300 \x74ext-sm mb-3 [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Instant support via live chat</p>
+                <p className={"\x74ext-blue-400 \x66ont-medium mb-2 [color:rgb(96_165_250/var(--tw-text-opacity,1))]"}>Available on platform</p>
+                <p className={"\x74ext-slate-400 \x74ext-xs [color:rgb(148_163_184/var(--tw-text-opacity,1))]"}>24/7 Available</p>
+              </div>
+            </div>
+          </div>
+          <div className={"group \x68over:\x2dtranslate-y-2 \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} style={{ opacity: "1", transform: "none" }}>
+            <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 h-full \x62g-gradient-to-br \x66rom-slate-800/\x350 \x74o-slate-900/\x350 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x350 \x68over:\x62order-blue-500/\x350 \x68over:\x73hadow-xl \x68over:\x73hadow-blue-500/\x320 \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+              <div className={"p-6 [&]:text-center"}>
+                <div className={"inline-flex w-16 h-16 rounded-full \x62g-gradient-to-r \x66rom-orange-500 \x74o-red-500 mb-4 \x74ext-2xl \x67roup-hover:\x73cale-110 \x74ransition-transform \x64uration-300 \x73hadow-lg [&]:items-center [&]:justify-center [transition-property:transform] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>📍</div>
+                <h3 className={"\x74ext-lg \x66ont-semibold text-white mb-2 \x67roup-hover:\x74ext-blue-300 \x74ransition-colors [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>Office Location</h3>
+                <p className={"\x74ext-slate-300 \x74ext-sm mb-3 [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Visit our regional office</p>
+                <p className={"\x74ext-blue-400 \x66ont-medium mb-2 [color:rgb(96_165_250/var(--tw-text-opacity,1))]"}>Nairobi, Kenya</p>
+                <p className={"\x74ext-slate-400 \x74ext-xs [color:rgb(148_163_184/var(--tw-text-opacity,1))]"}>Mon-Fri, 9AM-5PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSection() {
+  return (
+    <section className={"\x70y-16"}>
+      <div className={"max-w-7xl \x6dx-auto \x70x-4 \x73m:\x70x-6 \x6cg:\x70x-8"}>
+        <div className={"grid \x6cg:\x67rid-cols-2 [gap:3rem]"}>
+          <div style={{ opacity: "1", transform: "none" }}>
+            <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 \x62g-gradient-to-br \x66rom-slate-800/\x350 \x74o-slate-900/\x350 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x350 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+              <div className="p-8">
+                <h3 className={"\x74ext-2xl \x66ont-bold text-white mb-6"}>Send us a Message</h3>
+                <form className={"\x73pace-y-6"}>
+                  <div className={"grid \x6dd:\x67rid-cols-2 [gap:1rem]"}>
+                    <div>
+                      <label className={"block \x74ext-sm \x66ont-medium text-white mb-2"}>Name *</label>
+                      <div>
+                        <div className={"[&]:relative"}>
+                          <input className={"block w-full rounded-xl \x62order \x62g-white/\x395 \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-1 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64ark:\x62g-slate-900/\x390 \x70x-4 \x70y-2.\x35 \x74ext-sm \x73m:\x74ext-base \x62order-gray-300 text-slate-900 \x70laceholder:\x74ext-slate-400 \x66ocus:\x62order-blue-500 \x66ocus:\x72ing-blue-500 \x64ark:\x62order-slate-700 \x64ark:\x74ext-white w-full [&]:min-h-[46px] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="text" placeholder="Your full name" required name="name" defaultValue="" />
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <label className={"block \x74ext-sm \x66ont-medium text-white mb-2"}>Email *</label>
+                      <div>
+                        <div className={"[&]:relative"}>
+                          <input className={"block w-full rounded-xl \x62order \x62g-white/\x395 \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-1 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64ark:\x62g-slate-900/\x390 \x70x-4 \x70y-2.\x35 \x74ext-sm \x73m:\x74ext-base \x62order-gray-300 text-slate-900 \x70laceholder:\x74ext-slate-400 \x66ocus:\x62order-blue-500 \x66ocus:\x72ing-blue-500 \x64ark:\x62order-slate-700 \x64ark:\x74ext-white w-full [&]:min-h-[46px] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="email" placeholder="your@email.com" required name="email" defaultValue="" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <label className={"block \x74ext-sm \x66ont-medium text-white mb-2"}>Inquiry Type</label>
+                    <div>
+                      <span role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-7JDwc-panel" aria-activedescendant="bb-customSelect-7JDwc-selectedOption" tabIndex={0}>
+                        <span>General Inquiry</span>
+                      </span>
+                      <select className={"w-full \x70x-4 \x70y-3 \x62g-slate-700/\x350 \x62order \x62order-slate-600 rounded-lg text-white \x66ocus:\x72ing-2 \x66ocus:\x72ing-blue-500 \x66ocus:\x62order-blue-500 \x74ransition-colors normal-case [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} name="inquiryType" tabIndex={-1} defaultValue="general">
+                        <option value="general">General Inquiry</option>
+                        <option value="support">Technical Support</option>
+                        <option value="trading">Trading Questions</option>
+                        <option value="account">Account Issues</option>
+                        <option value="partnership">Partnership</option>
+                        <option value="media">Media &amp; Press</option>
+                      </select>
+                      <div id="bb-customSelect-7JDwc-panel" role="listbox">
+                        <div role="option" id="bb-customSelect-7JDwc-selectedOption">General Inquiry</div>
+                        <div role="option">Technical Support</div>
+                        <div role="option">Trading Questions</div>
+                        <div role="option">Account Issues</div>
+                        <div role="option">Partnership</div>
+                        <div role="option">Media &amp; Press</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <label className={"block \x74ext-sm \x66ont-medium text-white mb-2"}>Subject *</label>
+                    <div>
+                      <div className={"[&]:relative"}>
+                        <input className={"block w-full rounded-xl \x62order \x62g-white/\x395 \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-1 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64ark:\x62g-slate-900/\x390 \x70x-4 \x70y-2.\x35 \x74ext-sm \x73m:\x74ext-base \x62order-gray-300 text-slate-900 \x70laceholder:\x74ext-slate-400 \x66ocus:\x62order-blue-500 \x66ocus:\x72ing-blue-500 \x64ark:\x62order-slate-700 \x64ark:\x74ext-white w-full [&]:min-h-[46px] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="text" placeholder="Brief description of your inquiry" required name="subject" defaultValue="" />
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <label className={"block \x74ext-sm \x66ont-medium text-white mb-2"}>Message *</label>
+                    <textarea className={"w-full \x70x-4 \x70y-3 \x62g-slate-700/\x350 \x62order \x62order-slate-600 rounded-lg text-white placeholder-slate-400 \x66ocus:\x72ing-2 \x66ocus:\x72ing-blue-500 \x66ocus:\x62order-blue-500 \x74ransition-colors resize-y [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} name="message" placeholder="Tell us more about how we can help you..." required rows={5} />
+                  </div>
+                  <button className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none \x62g-blue-600 text-white \x73hadow-sm \x73hadow-blue-900/\x320 \x68over:\x62g-blue-700 \x68over:\x73hadow-md \x66ocus:\x72ing-blue-500 \x70x-4 \x70y-2.\x35 \x74ext-sm \x73m:\x74ext-base w-full \x62g-gradient-to-r \x66rom-blue-500 \x74o-purple-600 \x68over:\x66rom-blue-600 \x68over:\x74o-purple-700 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x74ransform \x68over:\x73cale-105 \x74ransition-all \x64uration-300 [&]:items-center [&]:justify-center [&]:min-h-[42px] normal-case [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="submit" tabIndex={0}>Send Message</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div className={"\x73pace-y-8"} style={{ opacity: "1", transform: "none" }}>
+            <div>
+              <h3 className={"\x74ext-2xl \x66ont-bold text-white mb-6"}>Our East African Offices</h3>
+              <p className={"\x74ext-slate-300 mb-8 [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>We're expanding across East Africa to serve you better. Visit our regional offices or contact our local teams for personalized support.</p>
+            </div>
+            <div className="grid [gap:1rem]">
+              <div style={{ opacity: "1", transform: "none" }}>
+                <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 \x62g-gradient-to-br \x66rom-slate-800/\x330 \x74o-slate-900/\x330 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x330 \x68over:\x62order-blue-500/\x330 \x68over:\x73hadow-lg \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+                  <div className="p-6">
+                    <div className={"flex mb-3 [&]:items-center"}>
+                      <span className={"\x74ext-2xl mr-3"}>🇰🇪</span>
+                      <div>
+                        <h4 className={"\x74ext-lg \x66ont-semibold text-white"}>Kenya</h4>
+                        <p className={"\x74ext-blue-400 \x74ext-sm [color:rgb(96_165_250/var(--tw-text-opacity,1))]"}>Nairobi</p>
+                      </div>
+                    </div>
+                    <div className={"\x73pace-y-2 \x74ext-sm"}>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📍</span>Westlands Business District, Nairobi</div>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📞</span>+254 700 123 456</div>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📧</span>kenya@gainwisefx.com</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style={{ opacity: "1", transform: "none" }}>
+                <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 \x62g-gradient-to-br \x66rom-slate-800/\x330 \x74o-slate-900/\x330 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x330 \x68over:\x62order-blue-500/\x330 \x68over:\x73hadow-lg \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+                  <div className="p-6">
+                    <div className={"flex mb-3 [&]:items-center"}>
+                      <span className={"\x74ext-2xl mr-3"}>🇺🇬</span>
+                      <div>
+                        <h4 className={"\x74ext-lg \x66ont-semibold text-white"}>Uganda</h4>
+                        <p className={"\x74ext-blue-400 \x74ext-sm [color:rgb(96_165_250/var(--tw-text-opacity,1))]"}>Kampala</p>
+                      </div>
+                    </div>
+                    <div className={"\x73pace-y-2 \x74ext-sm"}>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📍</span>Nakasero Hill, Kampala</div>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📞</span>+256 700 123 456</div>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📧</span>uganda@gainwisefx.com</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style={{ opacity: "1", transform: "none" }}>
+                <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 \x62g-gradient-to-br \x66rom-slate-800/\x330 \x74o-slate-900/\x330 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x330 \x68over:\x62order-blue-500/\x330 \x68over:\x73hadow-lg \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+                  <div className="p-6">
+                    <div className={"flex mb-3 [&]:items-center"}>
+                      <span className={"\x74ext-2xl mr-3"}>🇹🇿</span>
+                      <div>
+                        <h4 className={"\x74ext-lg \x66ont-semibold text-white"}>Tanzania</h4>
+                        <p className={"\x74ext-blue-400 \x74ext-sm [color:rgb(96_165_250/var(--tw-text-opacity,1))]"}>Dar es Salaam</p>
+                      </div>
+                    </div>
+                    <div className={"\x73pace-y-2 \x74ext-sm"}>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📍</span>Masaki Peninsula, Dar es Salaam</div>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📞</span>+255 700 123 456</div>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📧</span>tanzania@gainwisefx.com</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style={{ opacity: "1", transform: "none" }}>
+                <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 \x62g-gradient-to-br \x66rom-slate-800/\x330 \x74o-slate-900/\x330 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x330 \x68over:\x62order-blue-500/\x330 \x68over:\x73hadow-lg \x74ransition-all \x64uration-300 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+                  <div className="p-6">
+                    <div className={"flex mb-3 [&]:items-center"}>
+                      <span className={"\x74ext-2xl mr-3"}>🇷🇼</span>
+                      <div>
+                        <h4 className={"\x74ext-lg \x66ont-semibold text-white"}>Rwanda</h4>
+                        <p className={"\x74ext-blue-400 \x74ext-sm [color:rgb(96_165_250/var(--tw-text-opacity,1))]"}>Kigali</p>
+                      </div>
+                    </div>
+                    <div className={"\x73pace-y-2 \x74ext-sm"}>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📍</span>Kigali Heights, Kigali</div>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📞</span>+250 700 123 456</div>
+                      <div className={"flex \x74ext-slate-300 [&]:items-center [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}><span className="mr-2">📧</span>rwanda@gainwisefx.com</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionFrequentlyAskedQuestions() {
+  return (
+    <section className={"\x70y-16 \x62g-slate-800/\x330 \x62ackdrop-blur-sm"}>
+      <div className={"max-w-4xl \x6dx-auto \x70x-4 \x73m:\x70x-6 \x6cg:\x70x-8"}>
+        <div className={"mb-12 [&]:text-center"}>
+          <h2 className={"\x74ext-3xl \x66ont-bold text-white mb-4"}>Frequently Asked Questions</h2>
+          <p className={"\x74ext-slate-300 [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Find quick answers to common questions</p>
+        </div>
+        <div className={"\x73pace-y-4"}>
+          <div style={{ opacity: "1", transform: "none" }}>
+            <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 \x62g-gradient-to-br \x66rom-slate-800/\x350 \x74o-slate-900/\x350 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x350 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+              <div className="p-6">
+                <h4 className={"\x74ext-lg \x66ont-semibold text-white mb-3"}>How do I get started with trading?</h4>
+                <p className={"\x74ext-slate-300 \x6ceading-relaxed [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Simply create an account, verify your identity, deposit funds, and start exploring the platform. Our platform offers Smart Practice access for beginners.</p>
+              </div>
+            </div>
+          </div>
+          <div style={{ opacity: "1", transform: "none" }}>
+            <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 \x62g-gradient-to-br \x66rom-slate-800/\x350 \x74o-slate-900/\x350 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x350 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+              <div className="p-6">
+                <h4 className={"\x74ext-lg \x66ont-semibold text-white mb-3"}>What are your trading fees?</h4>
+                <p className={"\x74ext-slate-300 \x6ceading-relaxed [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>We offer competitive trading fees starting from 0.1%. Fees vary based on your trading volume and account tier.</p>
+              </div>
+            </div>
+          </div>
+          <div style={{ opacity: "1", transform: "none" }}>
+            <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 \x62g-gradient-to-br \x66rom-slate-800/\x350 \x74o-slate-900/\x350 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x350 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+              <div className="p-6">
+                <h4 className={"\x74ext-lg \x66ont-semibold text-white mb-3"}>Is my money safe with GainwiseFX?</h4>
+                <p className={"\x74ext-slate-300 \x6ceading-relaxed [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Yes, we use bank-level security measures including cold storage, 2FA, and insurance coverage to protect your assets.</p>
+              </div>
+            </div>
+          </div>
+          <div style={{ opacity: "1", transform: "none" }}>
+            <div className={"rounded-2xl \x62g-white/\x395 \x62ackdrop-blur-sm \x74ransition-all \x64uration-200 \x62order-gray-200 \x64ark:\x62order-gray-700 \x74ext-base \x73hadow-sm \x73hadow-slate-900/\x35 \x68over:\x73hadow-lg \x68over:\x73hadow-slate-900/\x310 \x64ark:\x73hadow-black/\x320 \x62order p-4 \x73m:\x70-5 \x6cg:\x70-6 \x62g-gradient-to-br \x66rom-slate-800/\x350 \x74o-slate-900/\x350 \x62ackdrop-blur-sm \x62order \x62order-slate-700/\x350 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"}>
+              <div className="p-6">
+                <h4 className={"\x74ext-lg \x66ont-semibold text-white mb-3"}>Do you offer mobile trading?</h4>
+                <p className={"\x74ext-slate-300 \x6ceading-relaxed [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Yes, we have mobile apps for both iOS and Android, plus our web platform is fully responsive for mobile trading.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={"mt-12 [&]:text-center"}>
+          <p className={"\x74ext-slate-300 mb-4 [color:rgb(203_213_225/var(--tw-text-opacity,1))]"}>Still have questions?</p>
+          <button className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none \x62order \x62order-blue-200 \x62g-white text-blue-600 \x73hadow-sm \x68over:\x62order-blue-500 \x68over:\x62g-blue-600 \x68over:\x74ext-white \x66ocus:\x72ing-blue-500 \x64ark:\x62order-slate-700 \x64ark:\x62g-slate-900 \x64ark:\x74ext-blue-300 \x64ark:\x68over:\x62order-blue-500 \x64ark:\x68over:\x62g-blue-600 \x64ark:\x68over:\x74ext-white \x70x-4 \x70y-2.\x35 \x74ext-sm \x73m:\x74ext-base text-white \x62order-2 \x62order-white/\x320 \x68over:\x62g-white/\x310 \x68over:\x62order-white/\x340 \x74ransition-all \x64uration-300 [&]:items-center [&]:justify-center [&]:min-h-[42px] normal-case [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="button" tabIndex={0}>Contact Support</button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedFooter() {
+  return (
+    <footer className={"\x62g-gray-900 text-white [&]:relative [overflow:hidden]"}>
+      <div className={"opacity-5 [&]:absolute [inset:0px]"}>
+        <div className={"[&]:absolute [inset:0px]"} style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Ccircle cx='7' cy='7' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" } as CSSProperties} />
+      </div>
+      <div className={"max-w-7xl \x6dx-auto \x70x-4 \x73m:\x70x-6 \x6cg:\x70x-8 [&]:relative"}>
+        <div className={"\x70y-12 \x62order-b \x62order-slate-700"} style={{ opacity: "1" }}>
+          <div className={"grid grid-cols-1 \x6cg:\x67rid-cols-2 [&]:items-center [gap:2rem]"}>
+            <div style={{ opacity: "1", transform: "none" }}>
+              <h3 className={"\x74ext-2xl \x66ont-bold mb-2 \x62g-gradient-to-r \x66rom-blue-400 \x74o-purple-400 bg-clip-text [color:transparent]"}>Stay Ahead of the Market</h3>
+              <p className={"text-gray-400 \x74ext-lg"}>Get market insights, trading tips, and platform updates delivered to your inbox.</p>
+            </div>
+            <form className={"flex flex-col \x73m:\x66lex-row [gap:0.75rem]"} style={{ opacity: "1", transform: "none" }}>
+              <div className={"[&]:flex-1"}>
+                <div>
+                  <div className={"[&]:relative"}>
+                    <input className={"block w-full rounded-xl \x62order \x62g-white/\x395 \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-1 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64ark:\x62g-slate-900/\x390 \x70x-4 \x70y-2.\x35 \x74ext-sm \x73m:\x74ext-base \x62order-gray-300 text-slate-900 \x70laceholder:\x74ext-slate-400 \x66ocus:\x62order-blue-500 \x66ocus:\x72ing-blue-500 \x64ark:\x62order-slate-700 \x64ark:\x74ext-white w-full [&]:min-h-[46px] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="email" placeholder="Enter your email address" defaultValue="" />
+                  </div>
+                </div>
+              </div>
+              <button className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none \x62g-blue-600 text-white \x73hadow-sm \x73hadow-blue-900/\x320 \x68over:\x62g-blue-700 \x68over:\x73hadow-md \x66ocus:\x72ing-blue-500 \x70x-4 \x70y-2.\x35 \x74ext-sm \x73m:\x74ext-base \x73m:\x77-auto [&]:items-center [&]:justify-center [&]:min-h-[42px] normal-case [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="submit" tabIndex={0}>Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div className={"\x70y-12 grid grid-cols-1 \x6dd:\x67rid-cols-2 \x6cg:\x67rid-cols-5 [gap:2rem]"} style={{ opacity: "1" }}>
+          <div className="[@media(min-width:1024px)]:[grid-column:span_1/span_1]" style={{ opacity: "1", transform: "none" }}>
+            <div className={"flex \x73pace-x-3 mb-6 [&]:items-center"}>
+              <div className={"w-10 h-10 \x62g-gradient-to-r \x66rom-blue-600 \x74o-purple-600 rounded-xl flex \x73hadow-lg [&]:items-center [&]:justify-center"}>
+                <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <span className={"\x74ext-2xl \x66ont-bold"}>GainwiseFX</span>
+            </div>
+            <p className={"text-gray-400 \x74ext-sm \x6ceading-relaxed mb-6"}>Empowering traders worldwide with cutting-edge technology, real-time market data, and secure trading experiences since 2020.</p>
+            <div className={"flex \x73pace-x-4"}>
+              <a className={"p-2 text-gray-400 \x68over:\x74ext-white \x68over:\x62g-slate-800 rounded-lg \x74ransition-all \x64uration-200 [text-decoration:inherit] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} aria-label="Follow us on Twitter" href="https://twitter.com/GainwiseFX" rel="noopener noreferrer" tabIndex={0} target="_blank">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                </svg>
+              </a>
+              <a className={"p-2 text-gray-400 \x68over:\x74ext-white \x68over:\x62g-slate-800 rounded-lg \x74ransition-all \x64uration-200 [text-decoration:inherit] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} aria-label="Follow us on LinkedIn" href="https://linkedin.com/company/GainwiseFX" rel="noopener noreferrer" tabIndex={0} target="_blank">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+              </a>
+              <a className={"p-2 text-gray-400 \x68over:\x74ext-white \x68over:\x62g-slate-800 rounded-lg \x74ransition-all \x64uration-200 [text-decoration:inherit] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} aria-label="Follow us on GitHub" href="https://github.com/GainwiseFX" rel="noopener noreferrer" tabIndex={0} target="_blank">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
+              </a>
+              <a className={"p-2 text-gray-400 \x68over:\x74ext-white \x68over:\x62g-slate-800 rounded-lg \x74ransition-all \x64uration-200 [text-decoration:inherit] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} aria-label="Follow us on Discord" href="https://discord.gg/GainwiseFX" rel="noopener noreferrer" tabIndex={0} target="_blank">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419-.0002 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1568 2.4189Z" />
+                </svg>
+              </a>
+              <a className={"p-2 text-gray-400 \x68over:\x74ext-white \x68over:\x62g-slate-800 rounded-lg \x74ransition-all \x64uration-200 [text-decoration:inherit] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} aria-label="Follow us on Telegram" href="https://t.me/GainwiseFX" rel="noopener noreferrer" tabIndex={0} target="_blank">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div className={"\x73pace-y-4"} style={{ opacity: "1", transform: "none" }}>
+            <h3 className={"text-white \x66ont-semibold \x74ext-lg"}>Platform</h3>
+            <ul className={"\x73pace-y-3"}>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/dashboard">
+                  <span className={"\x67roup-hover:\x75nderline"}>Dashboard</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/trade">
+                  <span className={"\x67roup-hover:\x75nderline"}>Trading</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/portfolio">
+                  <span className={"\x67roup-hover:\x75nderline"}>Portfolio</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/wallet">
+                  <span className={"\x67roup-hover:\x75nderline"}>Wallet</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/api-docs">
+                  <span className={"\x67roup-hover:\x75nderline"}>API Documentation</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className={"\x73pace-y-4"} style={{ opacity: "1", transform: "none" }}>
+            <h3 className={"text-white \x66ont-semibold \x74ext-lg"}>Company</h3>
+            <ul className={"\x73pace-y-3"}>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/about">
+                  <span className={"\x67roup-hover:\x75nderline"}>About Us</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/careers">
+                  <span className={"\x67roup-hover:\x75nderline"}>Careers</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/news">
+                  <span className={"\x67roup-hover:\x75nderline"}>News &amp; Updates</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/blog">
+                  <span className={"\x67roup-hover:\x75nderline"}>Blog</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/press">
+                  <span className={"\x67roup-hover:\x75nderline"}>Press Kit</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className={"\x73pace-y-4"} style={{ opacity: "1", transform: "none" }}>
+            <h3 className={"text-white \x66ont-semibold \x74ext-lg"}>Support</h3>
+            <ul className={"\x73pace-y-3"}>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/help">
+                  <span className={"\x67roup-hover:\x75nderline"}>Help Center</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="#">
+                  <span className={"\x67roup-hover:\x75nderline"}>Contact Support</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/status">
+                  <span className={"\x67roup-hover:\x75nderline"}>System Status</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/security">
+                  <span className={"\x67roup-hover:\x75nderline"}>Security Center</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/bug-bounty">
+                  <span className={"\x67roup-hover:\x75nderline"}>Bug Bounty</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className={"\x73pace-y-4"} style={{ opacity: "1", transform: "none" }}>
+            <h3 className={"text-white \x66ont-semibold \x74ext-lg"}>Legal</h3>
+            <ul className={"\x73pace-y-3"}>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/privacy">
+                  <span className={"\x67roup-hover:\x75nderline"}>Privacy Policy</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/terms">
+                  <span className={"\x67roup-hover:\x75nderline"}>Terms of Service</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/cookies">
+                  <span className={"\x67roup-hover:\x75nderline"}>Cookie Policy</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/compliance">
+                  <span className={"\x67roup-hover:\x75nderline"}>Compliance</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a className={"text-gray-400 \x68over:\x74ext-white \x74ext-sm \x74ransition-colors \x64uration-200 flex group [&]:items-center [text-decoration:inherit] [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} href="/risk-disclosure">
+                  <span className={"\x67roup-hover:\x75nderline"}>Risk Disclosure</span>
+                  <svg className={"w-3 h-3 ml-1 opacity-0 \x67roup-hover:\x6fpacity-100 \x74ransition-opacity \x64uration-200 [transition-property:opacity] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className={"\x70y-8 \x62order-t \x62order-slate-700"} style={{ opacity: "1" }}>
+          <div className={"flex flex-col \x6dd:\x66lex-row \x73pace-y-4 \x6dd:\x73pace-y-0 [&]:items-center [&]:justify-between"}>
+            <div className={"flex flex-col \x73m:\x66lex-row \x73pace-y-2 \x73m:\x73pace-y-0 \x73m:\x73pace-x-6 \x74ext-sm text-gray-400 [&]:items-center"} style={{ opacity: "1", transform: "none" }}>
+              <p>© 2026 GainwiseFX. All rights reserved.</p>
+              <div className={"flex \x73pace-x-4 [&]:items-center"}>
+                <span className={"flex [&]:items-center"}><svg className={"w-4 h-4 mr-1 \x74ext-green-500 [color:rgb(34_197_94/var(--tw-text-opacity,1))]"} fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>Secure &amp; Licensed</span>
+                <span className={"flex [&]:items-center"}><svg className={"w-4 h-4 mr-1 \x74ext-blue-500 [color:rgb(59_130_246/var(--tw-text-opacity,1))]"} fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 4a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1V8zm8 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V8z" clipRule="evenovenoddrule" /></svg>24/7 Support</span>
+              </div>
+            </div>
+            <div className={"flex \x73pace-x-4 \x74ext-sm text-gray-400 [&]:items-center"} style={{ opacity: "1", transform: "none" }}>
+              <span>Made with</span>
+              <svg className={"w-4 h-4 \x74ext-red-500 [color:rgb(239_68_68/var(--tw-text-opacity,1))]"} style={{ transform: "scale(1.00296)" }} fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+              </svg>
+              <span>for traders</span>
+            </div>
+          </div>
+        </div>
+        <button className={"p-3 \x62g-gradient-to-r \x66rom-blue-600 \x74o-purple-600 text-white rounded-full \x73hadow-lg \x68over:\x73hadow-xl \x74ransition-all \x64uration-200 [&]:fixed normal-case [bottom:2rem] [right:2rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] [z-index:50]"} style={{ opacity: "1", transform: "none" }} aria-label="Back to top" tabIndex={0}>
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+  );
+}
