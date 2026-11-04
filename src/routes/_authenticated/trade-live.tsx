@@ -31,7 +31,7 @@ function TradeLive() {
   useEffect(() => { setLogs([`[${stamp()}] Execution engine ready. Configure a bot and start trading.`, `[${stamp()}] Connected to Binance WebSocket stream for BTC/USD.`]); }, []);
   const done = [bot, pair, Number(amount) > 0].filter(Boolean).length;
   const progress = Math.round((done / 3) * 100);
-  const btc = tickers.BTCUSDT;
+  const btc = tickers['BTCUSDT'];
   const botName = BOTS.find((b) => b.id === bot)?.name;
   const save = () => {
     if (done < 3) { setNotice('Select the bot type, trading pair, and a valid trading amount before starting.'); return; }

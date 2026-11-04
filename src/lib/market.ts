@@ -42,7 +42,7 @@ export function useCandles(symbol: string, interval: string) {
       try {
         const res = await fetch(`${API}/klines?symbol=${symbol}&interval=${interval}&limit=120`);
         const rows = (await res.json()) as string[][];
-        if (alive && Array.isArray(rows)) setCandles(rows.map((r) => ({ t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] })));
+        if (alive && Array.isArray(rows)) setCandles(rows.map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) })));
       } catch { /* ignore */ }
     };
     void load();
