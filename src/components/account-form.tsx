@@ -24,8 +24,8 @@ export function AccountForm({ mode }: { mode: AccountMode }) {
   useEffect(() => {
     if (mode === 'reset') {
       const isRecovery = new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery';
-      if (isRecovery) sessionStorage.setItem('gainwise-recovery', 'true');
-      setRecovery(isRecovery || sessionStorage.getItem('gainwise-recovery') === 'true');
+      if (isRecovery) sessionStorage.setItem('novextrade-recovery', 'true');
+      setRecovery(isRecovery || sessionStorage.getItem('novextrade-recovery') === 'true');
     }
     if (!loading && user && (mode === 'login' || mode === 'signup')) void navigate({ to: '/account', replace: true });
   }, [user, loading, mode, navigate]);
@@ -70,7 +70,7 @@ export function AccountForm({ mode }: { mode: AccountMode }) {
         if (values.password !== values.confirm_password) throw new Error('Passwords do not match.');
         const { error: updateError } = await supabase.auth.updateUser({ password: values.password });
         if (updateError) throw updateError;
-        sessionStorage.removeItem('gainwise-recovery');
+        sessionStorage.removeItem('novextrade-recovery');
         setMessage('Your password has been updated.');
       }
     } catch (err) { setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.'); }
@@ -80,7 +80,7 @@ export function AccountForm({ mode }: { mode: AccountMode }) {
     const passwordField = type === 'password';
     return <div className="space-y-2"><label htmlFor={key} className="text-sm font-medium">{label}</label><div className="relative"><input id={key} name={key} type={passwordField && visible ? 'text' : type} value={String(values[key])} onChange={event => update(key, event.target.value)} required maxLength={passwordField ? 128 : key === 'phone' ? 30 : 255} autoComplete={key === 'password' ? mode === 'login' ? 'current-password' : 'new-password' : key === 'email' ? 'email' : key === 'first_name' ? 'given-name' : key === 'last_name' ? 'family-name' : key === 'phone' ? 'tel' : 'off'} className="account-input" />{passwordField && <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1 text-account-muted hover:bg-account-field hover:text-account-text" aria-label={visible ? 'Hide password' : 'Show password'} onClick={() => setVisible(value => !value)}>{visible ? <EyeOff /> : <Eye />}</Button>}</div></div>;
   }
-  return <main className="account-page"><Button asChild variant="ghost" className="account-back"><Link to="/"><ArrowLeft /> Back to home</Link></Button><section className="account-panel" aria-label={titles[mode]}><div className="account-mark">G</div><h1 className="mt-5 text-center text-3xl font-bold">{titles[mode]}</h1><p className="mt-2 text-center text-sm text-account-muted">{subtitles[mode]}</p>
+  return <main className="account-page"><Button asChild variant="ghost" className="account-back"><Link to="/"><ArrowLeft /> Back to home</Link></Button><section className="account-panel" aria-label={titles[mode]}><div className="account-mark" aria-label="NovexTrade">N</div><p className="mt-3 text-center font-bold text-account-text">NovexTrade</p><h1 className="mt-5 text-center text-3xl font-bold">{titles[mode]}</h1><p className="mt-2 text-center text-sm text-account-muted">{subtitles[mode]}</p>
     {mode === 'signup' && <div className="my-6 flex items-center justify-center gap-3" aria-label={`Step ${step} of 2`}><span className="account-step active">1</span><span className="h-px w-12 bg-account-border" /><span className={`account-step ${step === 2 ? 'active' : ''}`}>2</span></div>}
     {(mode === 'login' || mode === 'signup' && step === 1) && <div className="mt-7 space-y-3"><Button variant="outline" className="account-social" disabled={busy} onClick={() => social('google')}><span className="font-bold text-account-link">G</span>Continue with Google</Button><Button variant="outline" className="account-social" disabled={busy} onClick={() => social('apple')}>Continue with Apple</Button><div className="flex items-center gap-4 py-3 text-xs text-account-muted"><span className="h-px flex-1 bg-account-border" />Or continue with email<span className="h-px flex-1 bg-account-border" /></div></div>}
     {error && <p role="alert" className="mt-5 rounded-md border border-account-error/40 bg-account-error/10 p-3 text-sm text-account-error">{error}</p>}
@@ -91,12 +91,12 @@ export function AccountForm({ mode }: { mode: AccountMode }) {
       {(mode === 'login' || mode === 'reset' || mode === 'signup' && step === 2) && field('password', mode === 'reset' ? 'New Password' : 'Password', 'password')}
       {(mode === 'reset' || mode === 'signup' && step === 2) && field('confirm_password', 'Confirm Password', 'password')}
       {mode === 'login' && <div className="text-right"><Link to="/forgot-password" className="account-link text-sm">Forgot password?</Link></div>}
-      {mode === 'signup' && step === 2 && <div className="space-y-3 text-sm text-account-muted"><label className="flex items-start gap-3"><input type="checkbox" className="mt-1" checked={values.terms_accepted} onChange={event => update('terms_accepted', event.target.checked)} /> <span>I agree to the <a className="account-link" href="https://gainwisefx.com/terms" target="_blank" rel="noreferrer">Terms of Service</a> and <a className="account-link" href="https://gainwisefx.com/privacy" target="_blank" rel="noreferrer">Privacy Policy</a></span></label><label className="flex items-start gap-3"><input type="checkbox" className="mt-1" checked={values.marketing_opt_in} onChange={event => update('marketing_opt_in', event.target.checked)} /><span>I want to receive trading insights and market updates</span></label></div>}
+      {mode === 'signup' && step === 2 && <div className="space-y-3 text-sm text-account-muted"><label className="flex items-start gap-3"><input type="checkbox" className="mt-1" checked={values.terms_accepted} onChange={event => update('terms_accepted', event.target.checked)} /> <span>I agree to the <a className="account-link" href="/terms" target="_blank" rel="noreferrer">Terms of Service</a> and <a className="account-link" href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a></span></label><label className="flex items-start gap-3"><input type="checkbox" className="mt-1" checked={values.marketing_opt_in} onChange={event => update('marketing_opt_in', event.target.checked)} /><span>I want to receive trading insights and market updates</span></label></div>}
       <Button type="submit" className="account-primary" disabled={busy || mode === 'reset' && (!recovery || !user)}>{busy && <Loader2 className="animate-spin" />}{busy ? 'Please wait…' : mode === 'signup' ? step === 1 ? 'Continue' : 'Create Account' : mode === 'login' ? 'Sign In' : mode === 'forgot' ? 'Send Reset Link' : 'Update Password'}</Button>
       {mode === 'signup' && step === 2 && <Button type="button" variant="ghost" className="w-full text-account-muted hover:bg-account-field" onClick={() => setStep(1)}><ArrowLeft />Back</Button>}
     </form>}
     {mode === 'reset' && !recovery && <p className="mt-4 text-center text-sm text-account-muted">Open the reset link from your email, or <Link className="account-link" to="/forgot-password">request a new link</Link>.</p>}
     <p className="mt-6 text-center text-sm text-account-muted">{mode === 'signup' ? <>Already have an account? <Link to="/login" className="account-link">Sign in</Link></> : mode === 'login' ? <>Don't have an account? <Link to="/signup" className="account-link">Sign up</Link></> : <Link to="/login" className="account-link">Back to Sign In</Link>}</p>
-    {mode === 'login' && <p className="mt-6 text-center text-xs leading-5 text-account-muted">By signing in, you agree to our <a className="account-link" href="https://gainwisefx.com/terms" target="_blank" rel="noreferrer">Terms of Service</a> and <a className="account-link" href="https://gainwisefx.com/privacy" target="_blank" rel="noreferrer">Privacy Policy</a></p>}
+    {mode === 'login' && <p className="mt-6 text-center text-xs leading-5 text-account-muted">By signing in, you agree to our <a className="account-link" href="/terms" target="_blank" rel="noreferrer">Terms of Service</a> and <a className="account-link" href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a></p>}
   </section></main>;
 }
