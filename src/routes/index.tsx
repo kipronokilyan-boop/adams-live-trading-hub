@@ -780,7 +780,7 @@ function AccountAction({ destination, className, label }: { destination: 'login'
  const [error, setError] = useState('');
  const text = user ? destination === 'login' ? 'Sign Out' : 'My Account' : label ?? (destination === 'login' ? 'Sign In' : 'Get Started');
  return <span><Button variant="ghost" className={className} onClick={async () => {
-   try { if (user && destination === 'login') await signOut(); else await navigate({ to: user ? '/account' : destination === 'login' ? '/login' : '/signup' }); }
+   try { if (user && destination === 'login') await signOut(); else await navigate({ to: user ? '/dashboard' : destination === 'login' ? '/login' : '/signup' }); }
    catch { setError('Unable to continue. Please try again.'); }
  }}>{text}</Button>{error && <span role="alert">{error}</span>}</span>;
 }
