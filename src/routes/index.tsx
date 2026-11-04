@@ -3,7 +3,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "GainwiseFX | Advanced AI Trading Platform" }] }),
+  head: () => ({
+    meta: [
+      { title: "GainwiseFX | Advanced AI Trading Platform" },
+      { name: "description", content: "Trade crypto with advanced tools, live market data and bank-level security on GainwiseFX." },
+      { property: "og:title", content: "GainwiseFX | Advanced AI Trading Platform" },
+      { property: "og:description", content: "Trade crypto with advanced tools, live market data and bank-level security on GainwiseFX." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   staticData: { importedDocument: { html: { "className": "\x66ont-medium", "lang": "en", "style": { "--color-primary": "#3b82f6", "--color-primary-hover": "#2563eb", "--color-primary-light": "#dbeafe", "--gradient-primary": "from-blue-600 to-blue-700" } as import("react").CSSProperties }, body: {  } } },
   component: Index,
 });
