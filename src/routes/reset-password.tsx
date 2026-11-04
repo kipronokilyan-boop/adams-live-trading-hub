@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { AccountForm } from '@/components/account-form';
+export const Route = createFileRoute('/reset-password')({ head: () => ({ meta: [{ title: 'Reset Password | GainwiseFX' }, { name: 'description', content: 'Set a new password for your GainwiseFX account.' }, { property: 'og:title', content: 'Reset Password | GainwiseFX' }, { property: 'og:description', content: 'Set a new password for your GainwiseFX account.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: () => <AccountForm mode="reset" /> });
