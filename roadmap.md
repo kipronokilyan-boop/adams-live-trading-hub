@@ -1,4 +1,5 @@
 # About, Contact, and NovexTrade
+- [ ] Remove signup email confirmation as requested.
 - [ ] Import and carefully compare the original About and Contact pages.
 - [ ] Rename the site NovexTrade across all pages and account screens.
 - [ ] Verify navigation and appearance on desktop and phone.
