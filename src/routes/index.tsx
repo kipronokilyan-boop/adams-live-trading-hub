@@ -1,24 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
+import capturedCSS from "../styles/site.css?raw";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: "GainwiseFX | Advanced AI Trading Platform" }] }),
+  staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <style>{capturedCSS}</style>
+      <div id="initial-loader">
+        <div className="text-center [color:white]">
+          <div className="loader-spinner" data-site-import-responsive="4" />
+          <div className="loader-text">Something went wrong while loading this page.</div>
+          <div className="loader-subtext">Please refresh and try again.</div>
+          <button className="loader-retry" id="initial-loader-retry" type="button" data-site-import-responsive="8">
+                Refresh and try again
+              </button>
+        </div>
+      </div>
+      <div id="root" />
+    </>
   );
 }
