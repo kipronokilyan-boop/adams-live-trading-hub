@@ -269,13 +269,23 @@ function ImportedHeader() {
               <button className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none text-gray-600 \x68over:\x74ext-gray-900 \x68over:\x62g-gray-100 \x66ocus:\x72ing-gray-500 \x64ark:\x74ext-slate-300 \x64ark:\x68over:\x62g-slate-800 \x64ark:\x68over:\x74ext-white \x70x-3.\x35 \x70y-2 \x74ext-sm [&]:items-center [&]:justify-center [&]:min-h-[42px] [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="button" tabIndex={0}>Sign In</button>
               <button className={"inline-flex rounded-xl \x66ont-medium \x74racking-[\x30.\x301em] \x74ransition-all \x64uration-200 \x66ocus:\x6futline-none \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 disabled:opacity-50 \x64isabled:\x63ursor-not-allowed \x64isabled:\x73hadow-none \x62g-blue-600 text-white \x73hadow-sm \x73hadow-blue-900/\x320 \x68over:\x62g-blue-700 \x68over:\x73hadow-md \x66ocus:\x72ing-blue-500 \x70x-3.\x35 \x70y-2 \x74ext-sm [&]:items-center [&]:justify-center [&]:min-h-[42px] [&]:whitespace-nowrap [gap:0.5rem] [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} type="button" tabIndex={0}>Get Started</button>
             </div>
-            <button className={"\x6dd:\x68idden p-2 text-gray-600 \x64ark:\x74ext-gray-300 \x68over:\x74ext-blue-600 \x64ark:\x68over:\x74ext-blue-400 \x68over:\x62g-gray-100 \x64ark:\x68over:\x62g-slate-800 rounded-lg \x74ransition-all \x64uration-200 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} aria-label="Toggle mobile menu" tabIndex={0}>
+            <button className={"\x6dd:\x68idden p-2 text-gray-600 \x64ark:\x74ext-gray-300 \x68over:\x74ext-blue-600 \x64ark:\x68over:\x74ext-blue-400 \x68over:\x62g-gray-100 \x64ark:\x68over:\x62g-slate-800 rounded-lg \x74ransition-all \x64uration-200 [transition-property:all] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]"} aria-label="Toggle mobile menu" aria-expanded={menuOpen} tabIndex={0} onClick={() => setMenuOpen((o) => !o)}>
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={menuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
               </svg>
             </button>
           </div>
         </div>
+        {menuOpen && (
+          <div className="md:hidden border-t border-gray-200 py-3">
+            <a href="/about" className="block px-4 py-3 text-gray-600 rounded-md hover:bg-gray-100 hover:text-blue-600">About</a>
+            <a href="/contact" className="block px-4 py-3 text-gray-600 rounded-md hover:bg-gray-100 hover:text-blue-600">Contact</a>
+            <div className="mt-2 border-t border-gray-200 pt-3 flex flex-col gap-2">
+              <button type="button" className="w-full py-2 text-sm font-medium text-gray-600 rounded-xl hover:bg-gray-100">Sign In</button>
+              <button type="button" className="w-full py-2.5 text-sm font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700">Get Started</button>
+            </div>
+          </div>
+        )}
       </nav>
     </header>
   );
