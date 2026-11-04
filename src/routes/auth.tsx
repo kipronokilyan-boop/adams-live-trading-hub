@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { AccountForm } from '@/components/account-form';
+export const Route = createFileRoute('/auth')({ head: () => ({ meta: [{ title: 'Account Access | GainwiseFX' }, { name: 'description', content: 'Access your GainwiseFX account securely.' }, { property: 'og:title', content: 'Account Access | GainwiseFX' }, { property: 'og:description', content: 'Access your GainwiseFX account securely.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: () => <AccountForm mode="login" /> });
