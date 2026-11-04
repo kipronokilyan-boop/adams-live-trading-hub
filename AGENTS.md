@@ -11,3 +11,4 @@
 
 - Keep account session state in one root provider with a single auth subscription; this keeps homepage controls synchronized with signin and signout.
 - Use Cloud Auth for credentials and an owner-only profiles table for profile fields; this separates password security from user data.
+- Keep imported public page markup in its own route, with isolated captured styles and session-aware account actions; this preserves source fidelity and working navigation.
