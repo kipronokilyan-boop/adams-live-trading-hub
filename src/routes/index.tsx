@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
 
@@ -233,6 +233,7 @@ function Index() {
 }
 
 function ImportedHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className={"\x62g-white \x64ark:\x62g-slate-900 \x73hadow-lg \x62order-b \x62order-gray-200 \x64ark:\x62order-slate-700 \x73ticky [&]:sticky [box-shadow:var(--tw-ring-offset-shadow,0_0_#0000),var(--tw-ring-shadow,0_0_#0000),var(--tw-shadow)] [top:0px] [z-index:40]"}>
       <nav className={"max-w-7xl \x6dx-auto \x70x-4 \x73m:\x70x-6 \x6cg:\x70x-8"}>
