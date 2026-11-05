@@ -288,3 +288,4 @@
 .app-hero { background: var(--app-hero); color: var(--app-ink-text); }
 .app-card { background: var(--app-card); border: 1px solid var(--app-border); border-radius: 1rem; box-shadow: 0 1px 3px color-mix(in oklab, var(--app-text) 6%, transparent); }
 .app-label { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--app-muted); }
+.deposit-qr { background: var(--app-card); }
