@@ -3,9 +3,12 @@ import { useEffect, useState } from 'react';
 import { Bot, Pause, Play, Power, ShieldCheck, Terminal } from 'lucide-react';
 import { AppShell, money } from '@/components/app-shell';
 import { PAIRS, useTickers } from '@/lib/market';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { walletQuery } from '@/lib/wallet-query';
 
 export const Route = createFileRoute('/_authenticated/trade-live')({
   head: () => ({ meta: [{ title: 'Trade Live | NovexTrade' }, { name: 'description', content: 'Configure and run the NovexTrade smart AI trading engine.' }, { property: 'og:title', content: 'Trade Live | NovexTrade' }, { property: 'og:description', content: 'Configure and run the smart AI trading engine.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(walletQuery),
   component: TradeLive,
 });
 
@@ -21,6 +24,7 @@ function Mini({ label, value, tone = 'text-app-text' }: { label: string; value: 
 }
 
 function TradeLive() {
+  const { data: wallet } = useSuspenseQuery(walletQuery);
   const tickers = useTickers();
   const [bot, setBot] = useState('');
   const [pair, setPair] = useState('');
@@ -39,8 +43,12 @@ function TradeLive() {
     setLogs((l) => [...l, `[${stamp()}] Configuration saved: ${botName}, ${pair}, ${money(Number(amount))}.`]);
   };
   const start = () => {
-    setNotice('Insufficient balance. Deposit funds into your wallet before starting the bot.');
-    setLogs((l) => [...l, `[${stamp()}] Start rejected: available balance $0.00.`]);
+    if (Number(amount) > wallet.balance) {
+      setNotice('Insufficient balance. Deposit funds into your wallet before starting the bot.');
+      setLogs((l) => [...l, `[${stamp()}] Start rejected: available balance ${money(wallet.balance)}.`]);
+      return;
+    }
+    setNotice('Trading execution is not connected yet.');
   };
   return (
     <AppShell>
@@ -92,7 +100,7 @@ function TradeLive() {
           </div>
         </div>
         <div className="grid content-start gap-3 sm:grid-cols-3">
-          <Mini label="Portfolio Balance" value="$0.00" tone="text-app-brand" />
+          <Mini label="Portfolio Balance" value={money(wallet.balance)} tone="text-app-brand" />
           <Mini label="Trade Stake" value={money(Number(amount) || 0)} />
           <Mini label="Stake + P/L" value="$0.00" tone="text-app-up" />
           <Mini label="Sessions Completed" value="0" tone="text-app-up" />

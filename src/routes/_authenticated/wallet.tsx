@@ -34,8 +34,8 @@ function Wallet() {
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); const a = document.createElement('a'); a.href = url; a.download = 'novextrade-deposits.csv'; a.click(); URL.revokeObjectURL(url);
   };
   const actions = [
-    { icon: ArrowDownToLine, title: 'Deposit Funds', desc: 'Add crypto into your wallet balance', msg: 'Deposits are not available yet. Please contact support to fund your account.' },
-    { icon: ArrowUpFromLine, title: 'Withdraw Funds', desc: 'Move assets to an external wallet', msg: 'No funds available to withdraw.' },
+    { icon: ArrowDownToLine, title: 'Deposit Funds', desc: 'Add crypto into your wallet balance', msg: '' },
+    { icon: ArrowUpFromLine, title: 'Withdraw Funds', desc: 'Move assets to an external wallet', msg: 'Withdrawal requests are not connected yet.' },
     { icon: History, title: 'View History', desc: 'Track the latest wallet activity', msg: 'Showing all recorded activity below.' },
     { icon: RefreshCw, title: 'Refresh Wallet', desc: 'Sync balances and recent records', msg: 'Wallet synced.' },
   ];
@@ -54,19 +54,19 @@ function Wallet() {
           <div className="self-end"><span className="rounded-full bg-app-accent/20 px-2 py-1 text-[10px] font-semibold">Wallet Overview</span><p className="mt-4 text-xs tracking-[0.3em] text-app-ink-muted">TOTAL BALANCE</p><p className="text-4xl font-bold">{bal}</p></div>
           <div className="grid grid-cols-2 gap-2">
             {actions.map(({ icon: Icon, title, desc, msg }) => (
-              <Button variant="ghost" key={title} onClick={() => { if (title === 'Deposit Funds') { setSelected(null); setDepositOpen(true); } else if (title === 'Refresh Wallet') void refresh(); else if (title === 'View History') document.getElementById('history')?.scrollIntoView({ behavior: 'smooth' }); else setNotice(msg); }} className="rounded-xl border border-app-ink-muted/25 bg-app-ink-text/5 p-3 text-left transition-colors hover:bg-app-ink-text/10">
+              <Button variant="ghost" key={title} onClick={() => { if (title === 'Deposit Funds') { setSelected(null); setDepositOpen(true); } else if (title === 'Refresh Wallet') void refresh(); else if (title === 'View History') document.getElementById('history')?.scrollIntoView({ behavior: 'smooth' }); else setNotice(msg); }} className="h-auto min-w-0 flex-col items-start gap-0 whitespace-normal rounded-xl border border-app-ink-muted/25 bg-app-ink-text/5 p-3 text-left transition-colors hover:bg-app-ink-text/10">
                 <Icon className="h-4 w-4 text-app-accent" /><p className="mt-2 text-xs font-semibold">{title}</p><p className="text-[10px] text-app-ink-muted">{desc}</p>
               </Button>
             ))}
           </div>
         </div>
         <div className="space-y-4">
-          <div className="app-card p-4"><div className="flex justify-between"><div><p className="text-xs text-app-muted">Available Balance</p><p className="text-2xl font-bold">{bal}</p></div><CheckCircle2 className="h-8 w-8 rounded-lg bg-app-accent-soft p-1.5 text-app-up" /></div><p className="mt-2 flex items-center gap-1 text-xs text-app-up"><ArrowUpRight className="h-3 w-3" />Ready for trading and withdrawals</p></div>
+          <div className="app-card p-4"><div className="flex justify-between"><div><p className="text-xs text-app-muted">Available Balance</p><p className="text-2xl font-bold">{bal}</p></div><CheckCircle2 className="h-8 w-8 rounded-lg bg-app-accent-soft p-1.5 text-app-up" /></div><p className="mt-2 flex items-center gap-1 text-xs text-app-up"><ArrowUpRight className="h-3 w-3" />Confirmed deposits</p></div>
           <div className="app-card p-4"><div className="flex justify-between"><div><p className="text-xs text-app-muted">Activity Snapshot</p><p className="text-xl font-bold">{wallet.deposits.length} Records</p></div><History className="h-8 w-8 rounded-lg bg-app-accent-soft p-1.5 text-app-warn" /></div><div className="mt-2 space-y-1 text-xs"><p className="flex justify-between"><span>Completed</span><span>{completed}</span></p><p className="flex justify-between"><span>Pending</span><span>{pending}</span></p></div></div>
         </div>
       </section>
       <section id="history" className="overflow-hidden rounded-2xl bg-app-ink text-app-ink-text">
-        <div className="flex items-start justify-between p-4"><div><h2 className="font-semibold">Transaction History</h2><p className="text-xs text-app-ink-muted">Records account activity in real time and keeps a rolling 30-day history.</p></div><Button variant="ghost" onClick={exportHistory} className="flex items-center gap-1 rounded-lg bg-app-ink-text/10 px-3 py-1.5 text-xs"><Download className="h-3 w-3" />Export</Button></div>
+        <div className="flex flex-col items-start justify-between gap-3 p-4 sm:flex-row"><div><h2 className="font-semibold">Transaction History</h2><p className="text-xs text-app-ink-muted">Records account activity in real time and keeps a rolling 30-day history.</p></div><Button variant="ghost" onClick={exportHistory} className="flex items-center gap-1 rounded-lg bg-app-ink-text/10 px-3 py-1.5 text-xs"><Download className="h-3 w-3" />Export</Button></div>
         <div className="flex flex-col gap-2 px-4 pb-3 sm:flex-row"><label className="flex flex-1 items-center gap-2 rounded-lg bg-app-ink-text/5 px-3 py-2 text-xs"><Search className="h-3 w-3" /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by symbol or id" className="w-full bg-transparent outline-none" /></label><select aria-label="Transaction status" value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-lg bg-app-ink px-3 text-xs"><option value="all">All Status</option><option value="completed">Completed</option><option value="pending">Pending</option></select></div>
         <div className="space-y-3 p-4">
           {records.map((d) => <Button key={d.id} variant="ghost" onClick={() => { if (d.pay_address) { setSelected(d); setDepositOpen(true); } }} className="h-auto w-full whitespace-normal rounded-lg border border-app-ink-muted/20 bg-app-ink-text/5 p-4 text-left hover:bg-app-ink-text/10">
