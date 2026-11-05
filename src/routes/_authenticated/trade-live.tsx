@@ -21,7 +21,7 @@ const BOTS = [
 
 const stamp = () => new Date().toLocaleTimeString('en-GB');
 
-function Mini({ label, value, tone = 'text-app-text' }: { label: string; value: string; tone?: string }) {
+function Mini({ label, value, tone = 'text-app-text' }: { label: string; value: string; tone?: string | undefined }) {
   return <div className="app-card min-w-0 p-4"><p className="text-[11px] font-semibold text-app-muted">{label}</p><p className={`mt-2 break-words text-xl font-bold ${tone}`}>{value}</p></div>;
 }
 
