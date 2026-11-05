@@ -3,7 +3,6 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { Eye, EyeOff, ArrowLeft, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
-import { lovable } from '@/integrations/lovable';
 import { useAuthSession } from '@/components/auth-session';
 import { loginSchema, signupSchema, signupNeedsConfirmation } from '@/lib/account-validation';
 
@@ -30,15 +29,6 @@ export function AccountForm({ mode }: { mode: AccountMode }) {
     if (!loading && user && (mode === 'login' || mode === 'signup')) void navigate({ to: '/dashboard', replace: true });
   }, [user, loading, mode, navigate]);
   const update = (key: keyof typeof values, value: string | boolean) => setValues(previous => ({ ...previous, [key]: value }));
-  async function social(provider: 'google' | 'apple') {
-    setBusy(true); setError('');
-    try {
-      const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/login` });
-      if (result.error) throw result.error;
-      if (!result.redirected) await navigate({ to: '/dashboard' });
-    } catch (err) { setError(err instanceof Error ? err.message : 'Unable to sign in. Please try again.'); }
-    finally { setBusy(false); }
-  }
   async function submit(event: FormEvent) {
     event.preventDefault(); setError(''); setMessage('');
     if (mode === 'signup' && step === 1) { setStep(2); return; }
@@ -82,7 +72,6 @@ export function AccountForm({ mode }: { mode: AccountMode }) {
   }
   return <main className="account-page"><Button asChild variant="ghost" className="account-back"><Link to="/"><ArrowLeft /> Back to home</Link></Button><section className="account-panel" aria-label={titles[mode]}><div className="account-mark" aria-label="NovexTrade">N</div><p className="mt-3 text-center font-bold text-account-text">NovexTrade</p><h1 className="mt-5 text-center text-3xl font-bold">{titles[mode]}</h1><p className="mt-2 text-center text-sm text-account-muted">{subtitles[mode]}</p>
     {mode === 'signup' && <div className="my-6 flex items-center justify-center gap-3" aria-label={`Step ${step} of 2`}><span className="account-step active">1</span><span className="h-px w-12 bg-account-border" /><span className={`account-step ${step === 2 ? 'active' : ''}`}>2</span></div>}
-    {(mode === 'login' || mode === 'signup' && step === 1) && <div className="mt-7 space-y-3"><Button variant="outline" className="account-social" disabled={busy} onClick={() => social('google')}><span className="font-bold text-account-link">G</span>Continue with Google</Button><Button variant="outline" className="account-social" disabled={busy} onClick={() => social('apple')}>Continue with Apple</Button><div className="flex items-center gap-4 py-3 text-xs text-account-muted"><span className="h-px flex-1 bg-account-border" />Or continue with email<span className="h-px flex-1 bg-account-border" /></div></div>}
     {error && <p role="alert" className="mt-5 rounded-md border border-account-error/40 bg-account-error/10 p-3 text-sm text-account-error">{error}</p>}
     {message ? <div role="status" className="mt-6 space-y-5"><p className="text-center text-account-success">{message}</p><Button asChild className="account-primary"><Link to={mode === 'reset' ? '/account' : '/login'}>{mode === 'reset' ? 'Continue to account' : 'Back to Sign In'}</Link></Button></div> : <form className="mt-6 space-y-5" onSubmit={submit}>
       {mode === 'signup' && <><div className="grid grid-cols-1 gap-4 sm:grid-cols-2">{field('first_name', 'First Name')}{field('last_name', 'Last Name')}</div></>}

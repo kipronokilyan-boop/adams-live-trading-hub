@@ -82,12 +82,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "NovexTrade" },
       { name: "description", content: "NovexTrade trading platform and account access." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "NovexTrade" },
       { property: "og:title", content: "NovexTrade" },
       { property: "og:description", content: "NovexTrade trading platform and account access." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@NovexTrade" },
     ],
     links: [
       {
