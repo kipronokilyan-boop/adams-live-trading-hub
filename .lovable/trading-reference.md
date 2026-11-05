@@ -33,7 +33,8 @@ Visually reviewed the uploaded 16-minute video using overview frames and closer 
 - Search by symbol or ID, status selector and export.
 - Source labels a rolling 30-day history; retain financial records durably and filter the view, rather than deleting ledger entries.
 
-## Required decisions
-- Real trading execution versus explicitly labelled practice trading.
-- Withdrawal approval/payout process.
+## Resolved requirements and remaining blockers
+- User requires real trading and no extra explanatory interface writing; do not substitute undisclosed simulation.
+- Withdrawal requests require the owner's approval before payout; approval alone is not confirmation of transfer.
+- Real trading is blocked pending the trading service, access and actual strategy rules; screenshots/video cannot supply these.
 - NOWPayments configuration and securely supplied credentials.
