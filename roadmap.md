@@ -1,7 +1,7 @@
 # Trading workflow references
 - [x] Analyze uploaded screenshots and video for GainwiseFX bot setup, execution, deposit, and withdrawal flows.
 - [ ] Implement reference-matched real trading and owner-approved withdrawals; waiting for the trading execution service and strategy rules.
-- [ ] Connect NOWPayments deposits; waiting for the user's provider details and securely supplied credentials.
+- [ ] Connect NOWPayments deposits: network/amount selection, address and QR, verified payment crediting and wallet history; secure connection pending.
 
 # About, Contact, and NovexTrade
 - [ ] Remove signup email confirmation: user must enable Auto-confirm email in Auth settings; current unrelated security settings could not be read safely.
