@@ -15,3 +15,4 @@
 
 - Keep crypto deposit credits in an owner-readable, server-written ledger and apply them atomically through a restricted reconciliation function; signed notifications and provider status must agree before funds become available.
 - Call NOWPayments through its linked connector only on the server; never expose connection credentials or trust browser-reported payment success.
+- Scope trading typography and visual refinements to the shared app shell, using locally hosted fonts and global semantic tokens; imported public and account pages retain their source styling.
