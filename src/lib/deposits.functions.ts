@@ -3,6 +3,9 @@ import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { depositInput } from './deposit-rules';
 
+/** Unpaid deposit requests show as failed after 24 hours. */
+export const DEPOSIT_TIMEOUT_MS = 24 * 60 * 60 * 1000;
+
 export const getWallet = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const [deposits, ledger, withdrawals] = await Promise.all([
     context.supabase.from('crypto_deposits').select('*').eq('user_id', context.userId).order('created_at', { ascending: false }),
