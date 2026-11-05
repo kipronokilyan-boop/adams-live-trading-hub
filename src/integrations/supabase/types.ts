@@ -14,6 +14,62 @@ export type Database = {
   }
   public: {
     Tables: {
+      crypto_deposits: {
+        Row: {
+          created_at: string
+          creation_error: string | null
+          credited_usd: number
+          expires_at: string | null
+          id: string
+          pay_address: string | null
+          pay_amount: number | null
+          pay_currency: string
+          payment_id: string | null
+          requested_usd: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          creation_error?: string | null
+          credited_usd?: number
+          expires_at?: string | null
+          id?: string
+          pay_address?: string | null
+          pay_amount?: number | null
+          pay_currency: string
+          payment_id?: string | null
+          requested_usd: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          creation_error?: string | null
+          credited_usd?: number
+          expires_at?: string | null
+          id?: string
+          pay_address?: string | null
+          pay_amount?: number | null
+          pay_currency?: string
+          payment_id?: string | null
+          requested_usd?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crypto_deposits_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           country: string
@@ -50,12 +106,54 @@ export type Database = {
         }
         Relationships: []
       }
+      wallet_ledger: {
+        Row: {
+          amount_usd: number
+          created_at: string
+          deposit_id: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          amount_usd: number
+          created_at?: string
+          deposit_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          amount_usd?: number
+          created_at?: string
+          deposit_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_ledger_deposit_id_fkey"
+            columns: ["deposit_id"]
+            isOneToOne: true
+            referencedRelation: "crypto_deposits"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wallet_ledger_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      apply_deposit_status: {
+        Args: { p_credit_usd: number; p_payment_id: string; p_status: string }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
