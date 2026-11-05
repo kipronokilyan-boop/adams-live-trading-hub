@@ -1,17 +1,38 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
+import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { Button } from '@/components/ui/button';
+import { DepositDialog } from '@/components/deposit-dialog';
+import { walletQuery } from '@/lib/wallet-query';
+import { statusLabel, DEPOSIT_NETWORKS } from '@/lib/deposit-rules';
+import type { Tables } from '@/integrations/supabase/types';
 import { AlertCircle, ArrowDownToLine, ArrowUpFromLine, ArrowUpRight, CheckCircle2, Download, EyeOff, Eye, History, RefreshCw, Search } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 
 export const Route = createFileRoute('/_authenticated/wallet')({
   head: () => ({ meta: [{ title: 'Wallet | NovexTrade' }, { name: 'description', content: 'Manage your NovexTrade funds and transaction history.' }, { property: 'og:title', content: 'Wallet | NovexTrade' }, { property: 'og:description', content: 'Manage your funds and transaction history.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(walletQuery),
   component: Wallet,
 });
 
 function Wallet() {
+  const { data: wallet } = useSuspenseQuery(walletQuery);
+  const qc = useQueryClient();
+  const [depositOpen, setDepositOpen] = useState(false);
+  const [selected, setSelected] = useState<Tables<'crypto_deposits'> | null>(null);
+  const [search, setSearch] = useState('');
+  const [status, setStatus] = useState('all');
   const [hidden, setHidden] = useState(false);
   const [notice, setNotice] = useState('');
-  const bal = hidden ? '••••' : '$0.00';
+  const bal = hidden ? '••••' : `$${wallet.balance.toFixed(2)}`;
+  const completed = wallet.deposits.filter((d) => d.status === 'finished').length;
+  const pending = wallet.deposits.filter((d) => ['waiting','confirming','confirmed','sending','creating','partially_paid','review'].includes(d.status)).length;
+  const records = wallet.deposits.filter((d) => Date.parse(d.created_at) >= Date.now() - 30 * 86400000 && `${d.pay_currency} ${d.id} ${d.payment_id ?? ''}`.toLowerCase().includes(search.toLowerCase()) && (status === 'all' || (status === 'completed' ? d.status === 'finished' : ['waiting','confirming','confirmed','sending','creating','partially_paid','review'].includes(d.status))));
+  const refresh = async () => { await qc.invalidateQueries({ queryKey: ['wallet'] }); setNotice('Wallet synced.'); };
+  const exportHistory = () => {
+    const csv = ['ID,Currency,Amount USD,Status,Created', ...records.map((d) => [d.id,d.pay_currency,d.requested_usd,d.status,d.created_at].join(','))].join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); const a = document.createElement('a'); a.href = url; a.download = 'novextrade-deposits.csv'; a.click(); URL.revokeObjectURL(url);
+  };
   const actions = [
     { icon: ArrowDownToLine, title: 'Deposit Funds', desc: 'Add crypto into your wallet balance', msg: 'Deposits are not available yet. Please contact support to fund your account.' },
     { icon: ArrowUpFromLine, title: 'Withdraw Funds', desc: 'Move assets to an external wallet', msg: 'No funds available to withdraw.' },
@@ -23,8 +44,8 @@ function Wallet() {
       <div className="flex items-start justify-between">
         <div><h1 className="text-2xl font-bold">Wallet</h1><p className="text-sm text-app-muted">Manage your funds and transaction history</p></div>
         <div className="flex gap-2">
-          <button onClick={() => setHidden(!hidden)} aria-label="Toggle balance visibility" className="app-card p-2 text-app-brand">{hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}</button>
-          <button onClick={() => setNotice('Wallet synced.')} aria-label="Refresh" className="app-card p-2 text-app-brand"><RefreshCw className="h-4 w-4" /></button>
+          <Button variant="ghost" onClick={() => setHidden(!hidden)} aria-label="Toggle balance visibility" className="app-card p-2 text-app-brand">{hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}</Button>
+          <Button variant="ghost" onClick={() => void refresh()} aria-label="Refresh" className="app-card p-2 text-app-brand"><RefreshCw className="h-4 w-4" /></Button>
         </div>
       </div>
       {notice && <p role="status" className="rounded-lg border border-app-border bg-app-accent-soft p-3 text-sm">{notice}</p>}
@@ -33,23 +54,28 @@ function Wallet() {
           <div className="self-end"><span className="rounded-full bg-app-accent/20 px-2 py-1 text-[10px] font-semibold">Wallet Overview</span><p className="mt-4 text-xs tracking-[0.3em] text-app-ink-muted">TOTAL BALANCE</p><p className="text-4xl font-bold">{bal}</p></div>
           <div className="grid grid-cols-2 gap-2">
             {actions.map(({ icon: Icon, title, desc, msg }) => (
-              <button key={title} onClick={() => setNotice(msg)} className="rounded-xl border border-app-ink-muted/25 bg-app-ink-text/5 p-3 text-left transition-colors hover:bg-app-ink-text/10">
+              <Button variant="ghost" key={title} onClick={() => { if (title === 'Deposit Funds') { setSelected(null); setDepositOpen(true); } else if (title === 'Refresh Wallet') void refresh(); else if (title === 'View History') document.getElementById('history')?.scrollIntoView({ behavior: 'smooth' }); else setNotice(msg); }} className="rounded-xl border border-app-ink-muted/25 bg-app-ink-text/5 p-3 text-left transition-colors hover:bg-app-ink-text/10">
                 <Icon className="h-4 w-4 text-app-accent" /><p className="mt-2 text-xs font-semibold">{title}</p><p className="text-[10px] text-app-ink-muted">{desc}</p>
-              </button>
+              </Button>
             ))}
           </div>
         </div>
         <div className="space-y-4">
           <div className="app-card p-4"><div className="flex justify-between"><div><p className="text-xs text-app-muted">Available Balance</p><p className="text-2xl font-bold">{bal}</p></div><CheckCircle2 className="h-8 w-8 rounded-lg bg-app-accent-soft p-1.5 text-app-up" /></div><p className="mt-2 flex items-center gap-1 text-xs text-app-up"><ArrowUpRight className="h-3 w-3" />Ready for trading and withdrawals</p></div>
-          <div className="app-card p-4"><div className="flex justify-between"><div><p className="text-xs text-app-muted">Activity Snapshot</p><p className="text-xl font-bold">0 Records</p></div><History className="h-8 w-8 rounded-lg bg-app-accent-soft p-1.5 text-app-warn" /></div><div className="mt-2 space-y-1 text-xs"><p className="flex justify-between"><span>Completed</span><span>0</span></p><p className="flex justify-between"><span>Pending</span><span>0</span></p></div></div>
+          <div className="app-card p-4"><div className="flex justify-between"><div><p className="text-xs text-app-muted">Activity Snapshot</p><p className="text-xl font-bold">{wallet.deposits.length} Records</p></div><History className="h-8 w-8 rounded-lg bg-app-accent-soft p-1.5 text-app-warn" /></div><div className="mt-2 space-y-1 text-xs"><p className="flex justify-between"><span>Completed</span><span>{completed}</span></p><p className="flex justify-between"><span>Pending</span><span>{pending}</span></p></div></div>
         </div>
       </section>
-      <section className="overflow-hidden rounded-2xl bg-app-ink text-app-ink-text">
-        <div className="flex items-start justify-between p-4"><div><h2 className="font-semibold">Transaction History</h2><p className="text-xs text-app-ink-muted">Records account activity in real time and keeps a rolling 30-day history.</p></div><button onClick={() => setNotice('Nothing to export yet.')} className="flex items-center gap-1 rounded-lg bg-app-ink-text/10 px-3 py-1.5 text-xs"><Download className="h-3 w-3" />Export</button></div>
-        <div className="flex gap-2 px-4 pb-3"><label className="flex flex-1 items-center gap-2 rounded-lg bg-app-ink-text/5 px-3 py-2 text-xs"><Search className="h-3 w-3" /><input placeholder="Search by symbol or id" className="w-full bg-transparent outline-none" /></label><select className="rounded-lg bg-app-ink-text/5 px-3 text-xs"><option>All Status</option><option>Completed</option><option>Pending</option></select></div>
-        <div className="hidden grid-cols-6 border-y border-app-ink-text/10 px-4 py-3 text-[11px] text-app-ink-muted sm:grid"><span className="col-span-2">Transaction</span><span>Side</span><span>Price</span><span>Profit · Status</span><span className="text-right">Time</span></div>
-        <div className="grid place-items-center gap-2 p-10 text-center"><AlertCircle className="h-6 w-6 text-app-ink-muted" /><p className="text-sm font-semibold">No transactions yet</p><p className="text-xs text-app-ink-muted">History stays empty until a trade or wallet transaction is recorded.</p></div>
+      <section id="history" className="overflow-hidden rounded-2xl bg-app-ink text-app-ink-text">
+        <div className="flex items-start justify-between p-4"><div><h2 className="font-semibold">Transaction History</h2><p className="text-xs text-app-ink-muted">Records account activity in real time and keeps a rolling 30-day history.</p></div><Button variant="ghost" onClick={exportHistory} className="flex items-center gap-1 rounded-lg bg-app-ink-text/10 px-3 py-1.5 text-xs"><Download className="h-3 w-3" />Export</Button></div>
+        <div className="flex flex-col gap-2 px-4 pb-3 sm:flex-row"><label className="flex flex-1 items-center gap-2 rounded-lg bg-app-ink-text/5 px-3 py-2 text-xs"><Search className="h-3 w-3" /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by symbol or id" className="w-full bg-transparent outline-none" /></label><select aria-label="Transaction status" value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-lg bg-app-ink px-3 text-xs"><option value="all">All Status</option><option value="completed">Completed</option><option value="pending">Pending</option></select></div>
+        <div className="space-y-3 p-4">
+          {records.map((d) => <Button key={d.id} variant="ghost" onClick={() => { if (d.pay_address) { setSelected(d); setDepositOpen(true); } }} className="h-auto w-full whitespace-normal rounded-lg border border-app-ink-muted/20 bg-app-ink-text/5 p-4 text-left hover:bg-app-ink-text/10">
+            <div className="w-full space-y-3"><div className="flex items-center justify-between gap-2"><p className="font-semibold">{DEPOSIT_NETWORKS.find((n) => n.code === d.pay_currency)?.label ?? d.pay_currency}</p><span className={d.status === 'finished' ? 'text-app-up' : 'text-app-accent'}>{statusLabel(d.status)}</span></div><p className="break-all text-xs text-app-ink-muted">{d.pay_address ?? 'Deposit request'}<br />{d.payment_id ?? d.id}</p><div className="flex justify-between text-sm"><span>DEPOSIT</span><b>${Number(d.requested_usd).toFixed(2)}</b></div><p className="border-t border-app-ink-muted/20 pt-3 text-xs text-app-ink-muted">{new Date(d.created_at).toLocaleString()}</p></div>
+          </Button>)}
+          {!records.length && <div className="grid place-items-center gap-2 p-10 text-center"><AlertCircle className="h-6 w-6 text-app-ink-muted" /><p className="text-sm font-semibold">{wallet.deposits.length ? 'No matching transactions' : 'No transactions yet'}</p></div>}
+        </div>
       </section>
+      <DepositDialog open={depositOpen} onOpenChange={setDepositOpen} initial={selected} />
     </AppShell>
   );
 }
