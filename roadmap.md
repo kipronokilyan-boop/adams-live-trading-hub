@@ -1,5 +1,5 @@
 # Trading workflow references
-- [ ] Analyze uploaded screenshots and video for GainwiseFX bot setup, execution, deposit, and withdrawal flows.
+- [x] Analyze uploaded screenshots and video for GainwiseFX bot setup, execution, deposit, and withdrawal flows.
 - [ ] Implement reference-matched trading and wallet workflows after confirming execution and withdrawal handling.
 - [ ] Connect NOWPayments deposits; waiting for the user's provider details and securely supplied credentials.
 
