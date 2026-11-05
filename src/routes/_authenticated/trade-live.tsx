@@ -4,12 +4,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Bot, Pause, Play, Power, ShieldCheck, Terminal } from 'lucide-react';
 import { AppShell, money } from '@/components/app-shell';
 import { PAIRS, useTickers } from '@/lib/market';
-import { useSuspenseQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 
 export const Route = createFileRoute('/_authenticated/trade-live')({
   head: () => ({ meta: [{ title: 'Trade Live | NovexTrade' }, { name: 'description', content: 'Configure and run the NovexTrade smart AI trading engine.' }, { property: 'og:title', content: 'Trade Live | NovexTrade' }, { property: 'og:description', content: 'Configure and run the smart AI trading engine.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(walletQuery),
   component: TradeLive,
 });
 
