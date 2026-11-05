@@ -145,6 +145,47 @@ export type Database = {
           },
         ]
       }
+      withdrawal_requests: {
+        Row: {
+          address: string
+          amount_usd: number
+          created_at: string
+          id: string
+          network: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          address: string
+          amount_usd: number
+          created_at?: string
+          id?: string
+          network: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string
+          amount_usd?: number
+          created_at?: string
+          id?: string
+          network?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "withdrawal_requests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -153,6 +194,10 @@ export type Database = {
       apply_deposit_status: {
         Args: { p_credit_usd: number; p_payment_id: string; p_status: string }
         Returns: boolean
+      }
+      request_withdrawal: {
+        Args: { p_address: string; p_amount: number; p_network: string }
+        Returns: string
       }
     }
     Enums: {
