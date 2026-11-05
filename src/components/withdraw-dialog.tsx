@@ -45,7 +45,7 @@ export function WithdrawDialog({ open, onOpenChange, balance }: { open: boolean;
           <p className="text-sm text-muted-foreground">Available: <b className="text-foreground">${balance.toFixed(2)}</b></p>
           <div className="space-y-2"><p className="text-sm font-medium">Network / Coin</p>
             <div className="grid grid-cols-3 gap-2">{DEPOSIT_NETWORKS.map((n) => (
-              <Button key={n.code} type="button" variant={network === n.code ? 'default' : 'outline'} onClick={() => setNetwork(n.code)} className="h-auto whitespace-normal py-2 text-xs">{n.label}</Button>
+              <Button key={n.code} type="button" variant={network === n.code ? 'default' : 'outline'} onClick={() => setNetwork(n.code as typeof network)} className="h-auto whitespace-normal py-2 text-xs">{n.label}</Button>
             ))}</div></div>
           <label className="block space-y-1 text-sm font-medium">Wallet address
             <input value={address} onChange={(e) => setAddress(e.target.value)} maxLength={120} placeholder={`Paste your ${label} address`} className="w-full rounded-md border border-input bg-background px-3 py-2 font-mono text-xs" /></label>
