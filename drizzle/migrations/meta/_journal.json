@@ -15,6 +15,13 @@
       "when": 1793861654784,
       "tag": "0001_create_crypto_deposits",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793874775241,
+      "tag": "0002_create_withdrawals",
+      "breakpoints": true
     }
   ]
 }

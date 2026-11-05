@@ -4,12 +4,15 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { depositInput } from './deposit-rules';
 
 export const getWallet = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
-  const [deposits, ledger] = await Promise.all([
+  const [deposits, ledger, withdrawals] = await Promise.all([
     context.supabase.from('crypto_deposits').select('*').eq('user_id', context.userId).order('created_at', { ascending: false }),
     context.supabase.from('wallet_ledger').select('amount_usd').eq('user_id', context.userId),
+    context.supabase.from('withdrawal_requests').select('*').eq('user_id', context.userId).order('created_at', { ascending: false }),
   ]);
-  if (deposits.error || ledger.error) throw new Error('Unable to load wallet.');
-  return { deposits: deposits.data ?? [], balance: (ledger.data ?? []).reduce((s, r) => s + Number(r.amount_usd), 0) };
+  if (deposits.error || ledger.error || withdrawals.error) throw new Error('Unable to load wallet.');
+  const credited = (ledger.data ?? []).reduce((s, r) => s + Number(r.amount_usd), 0);
+  const held = (withdrawals.data ?? []).filter((w) => w.status !== 'rejected').reduce((s, w) => s + Number(w.amount_usd), 0);
+  return { deposits: deposits.data ?? [], withdrawals: withdrawals.data ?? [], deposited: credited, withdrawn: held, balance: Math.round((credited - held) * 100) / 100 };
 });
 
 export const createDeposit = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
@@ -32,7 +35,7 @@ export const createDeposit = createServerFn({ method: 'POST' }).middleware([requ
         const p = paymentSchema.parse(await nowpayments('payment', {
           price_amount: Number(data.amount), price_currency: 'usd', pay_currency: data.currency,
           order_id: data.requestId, order_description: 'NovexTrade account deposit',
-          ipn_callback_url: 'https://gainwise-fx-brand-hub.lovable.app/api/public/nowpayments-ipn',
+          ipn_callback_url: 'https://novextrader.org/api/public/nowpayments-ipn',
           is_fixed_rate: false, is_fee_paid_by_user: false,
         }));
         if (!p.pay_address || p.payin_extra_id || p.pay_currency !== data.currency || p.price_currency !== 'usd' || p.price_amount !== Number(data.amount) || p.pay_amount <= 0) throw new Error('Payment instructions need merchant review.');
@@ -57,4 +60,22 @@ export const refreshDeposit = createServerFn({ method: 'POST' }).middleware([req
       await reconcilePayment(deposit.payment_id);
       return { error: null };
     } catch (error) { return { error: error instanceof Error ? error.message : 'Unable to refresh payment.' }; }
+  });
+
+export const withdrawInput = z.object({
+  network: z.enum(['btc', 'usdttrc20', 'usdterc20']),
+  address: z.string().trim(),
+  amount: z.coerce.number().min(10, 'Minimum withdrawal is $10').max(1000000),
+}).superRefine((v, ctx) => {
+  const ok = v.network === 'btc' ? /^(bc1[a-z0-9]{25,62}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/.test(v.address)
+    : v.network === 'usdttrc20' ? /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(v.address) : /^0x[a-fA-F0-9]{40}$/.test(v.address);
+  if (!ok) ctx.addIssue({ code: 'custom', path: ['address'], message: 'This address does not match the selected network.' });
+});
+
+export const requestWithdrawal = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: z.input<typeof withdrawInput>) => withdrawInput.parse(input))
+  .handler(async ({ data, context }) => {
+    const { data: id, error } = await context.supabase.rpc('request_withdrawal', { p_network: data.network, p_address: data.address, p_amount: data.amount });
+    if (error) return { id: null, error: error.message.includes('Insufficient') ? 'Insufficient balance.' : 'Unable to submit withdrawal.' };
+    return { id: id as string, error: null };
   });

@@ -75,11 +75,11 @@ function Markets() {
         <div className="app-card p-4 sm:p-5">
           <h2 className="font-semibold">Market List</h2>
           <p className="text-xs text-app-muted">Ordered by popularity first, then live volume.</p>
-          <div className="mt-4 space-y-2">
+          <div className="mt-4 max-h-[560px] space-y-2 overflow-y-auto pr-1">
             {PAIRS.map((p) => { const k = tickers[p.symbol]; return (
               <button key={p.symbol} onClick={() => setSel(p.symbol)} className={`flex w-full items-center justify-between rounded-xl border p-3 text-left ${sel === p.symbol ? 'border-app-accent bg-app-accent-soft' : 'border-app-border'}`}>
                 <span><span className="block text-sm">{p.label}</span><span className="text-xs text-app-muted">{p.name}</span></span>
-                <span className="text-right"><span className="block text-sm">{k ? money(k.price) : '—'}</span><span className={`text-xs ${tone(k?.change)}`}>{pct(k?.change)}</span></span>
+                <span className="text-right"><span className="block text-sm">{k ? (k.price < 1 ? `$${k.price.toPrecision(4)}` : money(k.price)) : '—'}</span><span className={`text-xs ${tone(k?.change)}`}>{pct(k?.change)}</span></span>
               </button>
             ); })}
           </div>

@@ -33,3 +33,9 @@ describe('NOWPayments deposits', () => {
     expect(sql).not.toMatch(/GRANT (ALL|INSERT|UPDATE).*TO authenticated/);
   });
 });
+import { withdrawInput } from '@/lib/deposits.functions';
+describe('withdrawal rules', () => {
+  it('rejects amounts under $10', () => { expect(withdrawInput.safeParse({ network: 'usdttrc20', address: 'TUBs1234567890123456789012345WAjf', amount: 5 }).success).toBe(false); });
+  it('rejects an ERC20 address on TRC20', () => { expect(withdrawInput.safeParse({ network: 'usdttrc20', address: '0x' + 'a'.repeat(40), amount: 50 }).success).toBe(false); });
+  it('accepts a valid ERC20 address', () => { expect(withdrawInput.safeParse({ network: 'usdterc20', address: '0x' + 'a'.repeat(40), amount: 50 }).success).toBe(true); });
+});
