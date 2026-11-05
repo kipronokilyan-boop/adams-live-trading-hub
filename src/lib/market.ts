@@ -6,6 +6,19 @@ export const PAIRS = [
   { symbol: 'SOLUSDT', label: 'SOL/USDT', name: 'Solana' },
   { symbol: 'BNBUSDT', label: 'BNB/USDT', name: 'BNB' },
   { symbol: 'ADAUSDT', label: 'ADA/USDT', name: 'Cardano' },
+  { symbol: 'XRPUSDT', label: 'XRP/USDT', name: 'XRP' },
+  { symbol: 'DOGEUSDT', label: 'DOGE/USDT', name: 'Dogecoin' },
+  { symbol: 'TRXUSDT', label: 'TRX/USDT', name: 'TRON' },
+  { symbol: 'LTCUSDT', label: 'LTC/USDT', name: 'Litecoin' },
+  { symbol: 'AVAXUSDT', label: 'AVAX/USDT', name: 'Avalanche' },
+  { symbol: 'LINKUSDT', label: 'LINK/USDT', name: 'Chainlink' },
+  { symbol: 'DOTUSDT', label: 'DOT/USDT', name: 'Polkadot' },
+  { symbol: 'TONUSDT', label: 'TON/USDT', name: 'Toncoin' },
+  { symbol: 'SHIBUSDT', label: 'SHIB/USDT', name: 'Shiba Inu' },
+  { symbol: 'EURUSDT', label: 'EUR/USDT', name: 'Euro' },
+  { symbol: 'GBPUSDT', label: 'GBP/USDT', name: 'British Pound' },
+  { symbol: 'AUDUSDT', label: 'AUD/USDT', name: 'Australian Dollar' },
+  { symbol: 'PAXGUSDT', label: 'XAU/USDT', name: 'Gold' },
 ] as const;
 
 export type Ticker = { price: number; change: number; volume: number };
