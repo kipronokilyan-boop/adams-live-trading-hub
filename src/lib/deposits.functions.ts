@@ -3,6 +3,9 @@ import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { depositInput } from './deposit-rules';
 
+/** Unpaid deposit requests show as failed after 24 hours. */
+export const DEPOSIT_TIMEOUT_MS = 24 * 60 * 60 * 1000;
+
 export const getWallet = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const [deposits, ledger, withdrawals] = await Promise.all([
     context.supabase.from('crypto_deposits').select('*').eq('user_id', context.userId).order('created_at', { ascending: false }),
@@ -12,7 +15,10 @@ export const getWallet = createServerFn({ method: 'GET' }).middleware([requireSu
   if (deposits.error || ledger.error || withdrawals.error) throw new Error('Unable to load wallet.');
   const credited = (ledger.data ?? []).reduce((s, r) => s + Number(r.amount_usd), 0);
   const held = (withdrawals.data ?? []).filter((w) => w.status !== 'rejected').reduce((s, w) => s + Number(w.amount_usd), 0);
-  return { deposits: deposits.data ?? [], withdrawals: withdrawals.data ?? [], deposited: credited, withdrawn: held, balance: Math.round((credited - held) * 100) / 100 };
+  const now = Date.now();
+  const STALE = ['waiting', 'creating'];
+  const shown = (deposits.data ?? []).map((d) => STALE.includes(d.status) && now - Date.parse(d.created_at) > DEPOSIT_TIMEOUT_MS ? { ...d, status: 'failed' } : d);
+  return { deposits: shown, withdrawals: withdrawals.data ?? [], deposited: credited, withdrawn: held, balance: Math.round((credited - held) * 100) / 100 };
 });
 
 export const createDeposit = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
