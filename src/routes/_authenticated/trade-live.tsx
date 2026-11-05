@@ -5,7 +5,6 @@ import { Bot, Pause, Play, Power, ShieldCheck, Terminal } from 'lucide-react';
 import { AppShell, money } from '@/components/app-shell';
 import { PAIRS, useTickers } from '@/lib/market';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { walletQuery } from '@/lib/wallet-query';
 import { Button } from '@/components/ui/button';
 
 export const Route = createFileRoute('/_authenticated/trade-live')({
@@ -26,7 +25,6 @@ function Mini({ label, value, tone = 'text-app-text' }: { label: string; value: 
 }
 
 function TradeLive() {
-  const { data: wallet } = useSuspenseQuery(walletQuery);
   const tickers = useTickers();
   const [bot, setBot] = useState('');
   const [pair, setPair] = useState('');
