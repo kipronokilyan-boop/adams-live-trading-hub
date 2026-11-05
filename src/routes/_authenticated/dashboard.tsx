@@ -14,6 +14,14 @@ function Dashboard() {
   const name = useDisplayName();
   const { data: wallet } = useSuspenseQuery(walletQuery);
   const balance = `$${wallet.balance.toFixed(2)}`;
+  const live = ['waiting','confirming','confirmed','sending','partially_paid'];
+  const pendingCount = wallet.deposits.filter((d) => live.includes(d.status)).length + wallet.withdrawals.filter((w) => w.status === 'pending').length;
+  const completedCount = wallet.deposits.filter((d) => d.status === 'finished').length + wallet.withdrawals.filter((w) => w.status === 'approved' || w.status === 'paid').length;
+  const counts: Record<string, number> = { 'Pending Transactions': pendingCount, 'Completed Transactions': completedCount, 'Winning Trades': 0 };
+  const feed = [
+    ...wallet.deposits.map((d) => ({ id: d.id, at: d.created_at, text: `Deposit $${Number(d.requested_usd).toFixed(2)} · ${d.status === 'finished' ? 'Completed' : d.status}` })),
+    ...wallet.withdrawals.map((w) => ({ id: w.id, at: w.created_at, text: `Withdrawal $${Number(w.amount_usd).toFixed(2)} · ${w.status === 'pending' ? 'Pending approval' : w.status}` })),
+  ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
   return (
     <AppShell>
       <section className="app-hero relative rounded-[2rem] p-6 sm:p-10">
@@ -32,13 +40,13 @@ function Dashboard() {
           <h2 className="text-2xl font-bold">Activity Summary</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {[['Pending Transactions', 'text-app-warn'], ['Completed Transactions', 'text-app-up'], ['Winning Trades', 'text-app-text']].map(([l, t]) => (
-              <div key={l} className="rounded-2xl border border-app-border bg-app-soft p-5"><p className="app-label">{l}</p><p className={`mt-3 text-3xl font-bold ${t}`}>0</p></div>
+              <div key={l} className="rounded-2xl border border-app-border bg-app-soft p-5"><p className="app-label">{l}</p><p className={`mt-3 text-3xl font-bold ${t}`}>{counts[l!]}</p></div>
             ))}
           </div>
         </div>
         <div className="app-card p-5 sm:p-8">
           <div className="flex items-center justify-between"><h2 className="text-2xl font-bold">Live Actions</h2><span className="rounded-full border border-app-accent/40 bg-app-accent-soft px-4 py-1 text-sm text-app-accent">Real Time Feed</span></div>
-          <div className="mt-6 rounded-2xl border border-dashed border-app-border p-6 text-app-muted">No live actions yet.</div>
+          {feed.length ? <ul className="mt-6 space-y-2">{feed.map((f) => <li key={f.id} className="flex justify-between gap-3 rounded-xl border border-app-border p-3 text-sm"><span>{f.text}</span><span className="text-xs text-app-muted">{new Date(f.at).toLocaleDateString()}</span></li>)}</ul> : <div className="mt-6 rounded-2xl border border-dashed border-app-border p-6 text-app-muted">No live actions yet.</div>}
         </div>
       </section>
     </AppShell>
