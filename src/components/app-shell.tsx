@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { useState, type ReactNode } from 'react';
 import { BriefcaseBusiness, ChevronDown, Clock, CreditCard, LogOut, Menu, MessageCircle, Moon, TrendingUp, User, X } from 'lucide-react';
 import { useAuthSession, useSignOut } from '@/components/auth-session';
+import { Button } from '@/components/ui/button';
 
 const nav = [
   { to: '/dashboard', label: 'Dashboard', icon: BriefcaseBusiness },
@@ -28,14 +29,14 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const [mobile, setMobile] = useState(false);
   return (
-    <div className="min-h-screen bg-app-bg text-app-text">
+    <div className="novex-app min-h-screen bg-app-bg text-app-text">
       <header className="sticky top-0 z-30 border-b border-app-border bg-app-card/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-          <Link to="/" className="flex items-center gap-2 text-lg font-bold">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-app-brand text-app-ink-text"><TrendingUp className="h-4 w-4" /></span>
+        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8">
+          <Link to="/" className="flex shrink-0 items-center gap-3 text-xl font-bold">
+            <span className="grid h-9 w-9 place-items-center rounded-md bg-app-brand text-app-ink-text"><TrendingUp className="h-5 w-5" /></span>
             NovexTrade
           </Link>
-          <nav className="hidden items-center gap-2 md:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {nav.map(({ to, label, icon: Icon }) => (
               <Link key={to} to={to} className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm text-app-muted transition-colors hover:text-app-text" activeProps={{ className: 'bg-app-accent-soft !text-app-brand' }}>
                 <Icon className="h-4 w-4" /><NavLabel label={label} />
@@ -45,30 +46,30 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3">
             <Moon className="hidden h-5 w-5 text-app-muted sm:block" aria-hidden />
             <div className="relative">
-              <button onClick={() => setMenu(!menu)} className="flex items-center gap-2 text-sm" aria-expanded={menu}>
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-app-brand text-app-ink-text">{name[0]?.toUpperCase()}</span>
-                <span className="hidden sm:inline">{name}</span><ChevronDown className="h-4 w-4" />
-              </button>
+              <Button variant="ghost" onClick={() => setMenu(!menu)} className="h-10 gap-2 px-1 text-sm hover:bg-app-soft" aria-label="Account menu" aria-expanded={menu}>
+                <span className="grid h-8 w-8 place-items-center rounded-full border border-app-border bg-app-soft font-semibold text-app-brand">{name[0]?.toUpperCase()}</span>
+                <span className="hidden max-w-36 truncate sm:inline">{name}</span><ChevronDown className="h-4 w-4" />
+              </Button>
               {menu && (
                 <div className="absolute right-0 mt-2 w-48 rounded-xl border border-app-border bg-app-card p-1 shadow-lg">
                   <Link to="/account" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-app-soft"><User className="h-4 w-4" />My Account</Link>
-                  <button onClick={() => void signOut()} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-app-down hover:bg-app-soft"><LogOut className="h-4 w-4" />Sign Out</button>
+                  <Button variant="ghost" onClick={() => void signOut()} className="w-full justify-start px-3 py-2 text-sm text-app-down hover:bg-app-soft"><LogOut className="h-4 w-4" />Sign Out</Button>
                 </div>
               )}
             </div>
-            <button className="md:hidden" onClick={() => setMobile(!mobile)} aria-label="Toggle menu" aria-expanded={mobile}>{mobile ? <X /> : <Menu />}</button>
+            <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobile(!mobile)} aria-label="Toggle menu" aria-expanded={mobile}>{mobile ? <X /> : <Menu />}</Button>
           </div>
         </div>
         {mobile && (
-          <nav className="grid gap-1 border-t border-app-border p-3 md:hidden">
+          <nav className="grid grid-cols-2 gap-2 border-t border-app-border p-3 lg:hidden">
             {nav.map(({ to, label, icon: Icon }) => (
               <Link key={to} to={to} onClick={() => setMobile(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm" activeProps={{ className: 'bg-app-accent-soft text-app-brand' }}><Icon className="h-4 w-4" /><NavLabel label={label} /></Link>
             ))}
           </nav>
         )}
       </header>
-      <main className="mx-auto max-w-[1880px] space-y-5 p-3 sm:p-5">{children}</main>
-      <a href="/contact" aria-label="Chat with support" className="fixed bottom-5 right-5 grid h-14 w-14 place-items-center rounded-full bg-app-accent text-app-ink-text shadow-lg"><MessageCircle /></a>
+      <main className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 pb-24 sm:px-8 sm:py-8">{children}</main>
+      <Link to="/contact" aria-label="Chat with support" className="app-support fixed bottom-5 right-5 grid h-12 w-12 place-items-center rounded-full bg-app-brand text-app-ink-text"><MessageCircle className="h-5 w-5" /></Link>
     </div>
   );
 }

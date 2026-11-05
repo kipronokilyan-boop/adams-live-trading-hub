@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/space-grotesk";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -249,23 +251,25 @@
 
 /* NovexTrade signed-in app */
 :root {
-  --app-bg: oklch(0.985 0.003 250);
+  --app-bg: oklch(0.975 0.005 160);
   --app-card: oklch(1 0 0);
-  --app-text: oklch(0.21 0.03 265);
-  --app-muted: oklch(0.55 0.03 257);
-  --app-border: oklch(0.92 0.01 255);
-  --app-soft: oklch(0.97 0.006 250);
-  --app-accent: oklch(0.72 0.13 215);
-  --app-accent-soft: oklch(0.95 0.04 210);
-  --app-brand: oklch(0.55 0.22 275);
+  --app-text: oklch(0.24 0.014 165);
+  --app-muted: oklch(0.50 0.018 165);
+  --app-border: oklch(0.90 0.009 165);
+  --app-soft: oklch(0.97 0.008 160);
+  --app-accent: oklch(0.79 0.14 165);
+  --app-accent-soft: oklch(0.95 0.033 165);
+  --app-brand: oklch(0.47 0.105 165);
   --app-up: oklch(0.65 0.17 155);
   --app-down: oklch(0.62 0.21 25);
   --app-warn: oklch(0.75 0.16 70);
   --app-violet: oklch(0.58 0.22 295);
-  --app-ink: oklch(0.18 0.04 255);
-  --app-ink-text: oklch(0.97 0.01 250);
-  --app-ink-muted: oklch(0.72 0.03 250);
-  --app-hero: linear-gradient(110deg, oklch(0.22 0.05 230), oklch(0.16 0.04 260) 55%, oklch(0.22 0.05 225));
+  --app-ink: oklch(0.22 0.018 165);
+  --app-ink-text: oklch(0.98 0.005 165);
+  --app-ink-muted: oklch(0.76 0.019 165);
+  --app-hero: linear-gradient(115deg, oklch(0.27 0.035 165), var(--app-ink) 65%);
+  --app-shadow: 0 2px 6px color-mix(in oklab, var(--app-text) 4%, transparent);
+  --app-float-shadow: 0 8px 24px color-mix(in oklab, var(--app-text) 12%, transparent);
 }
 @theme inline {
   --color-app-bg: var(--app-bg);
@@ -286,6 +290,35 @@
   --color-app-ink-muted: var(--app-ink-muted);
 }
 .app-hero { background: var(--app-hero); color: var(--app-ink-text); }
-.app-card { background: var(--app-card); border: 1px solid var(--app-border); border-radius: 1rem; box-shadow: 0 1px 3px color-mix(in oklab, var(--app-text) 6%, transparent); }
-.app-label { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--app-muted); }
+.app-card { background: var(--app-card); border: 1px solid var(--app-border); border-radius: 8px; box-shadow: var(--app-shadow); }
+.app-label { font-size: 11px; letter-spacing: 0; font-weight: 600; text-transform: uppercase; color: var(--app-muted); }
 .deposit-qr { background: var(--app-card); }
+
+/* Isolated app refinements keep the faithfully imported public pages intact. */
+.novex-app, [role="dialog"]:has(.deposit-qr) { font-family: 'Manrope Variable', sans-serif; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+.novex-app h1, .novex-app h2, .novex-app .font-bold, .novex-app .font-extrabold { font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: 0; }
+.novex-app h1 { line-height: 1.15; }
+.novex-app p { line-height: 1.6; }
+.novex-app main { font-variant-numeric: tabular-nums; }
+.novex-app main > section:first-child { border-radius: 8px; }
+.novex-app main [class*="tracking-"] { letter-spacing: 0; }
+.novex-app main [class*="rounded-xl"], .novex-app main [class*="rounded-2xl"] { border-radius: 8px; }
+.novex-app main .app-card .app-card { box-shadow: none; }
+.novex-app main input:not([type="checkbox"]), .novex-app main select { min-height: 40px; font-size: 13px; }
+.novex-app input:focus-visible, .novex-app select:focus-visible { outline: 2px solid var(--app-brand); outline-offset: 2px; }
+.novex-app main input { min-width: 0; }
+.novex-app main button { transition: border-color 160ms ease, background-color 160ms ease; }
+.novex-app main button:not(:disabled):hover { border-color: var(--app-brand); }
+.novex-app main button:disabled { cursor: not-allowed; }
+.novex-app main .text-app-accent { color: var(--app-brand); }
+.novex-app main .bg-app-ink .text-app-accent, .novex-app .app-hero .text-app-accent { color: var(--app-accent); }
+.novex-app .app-support { box-shadow: var(--app-float-shadow); }
+.novex-app .app-section-title { font-size: 15px; font-weight: 650; }
+@media (max-width: 640px) {
+  .novex-app main > section:first-child { padding: 20px; }
+  .novex-app main .app-card { min-width: 0; }
+  .novex-app main h1 { font-size: 28px; }
+  .novex-app main h2 { font-size: 22px; }
+  .novex-app main .text-\[9px\], .novex-app main .text-\[10px\] { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .novex-app *, .novex-app *::before, .novex-app *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
