@@ -48,6 +48,9 @@ function TradeLive() {
   const [logs, setLogs] = useState<string[]>([]);
   const [now, setNow] = useState(Date.now());
   const lastLogPrice = useRef<number | null>(null);
+  const [practice, setPractice] = useState(10000);
+  useEffect(() => { const v = Number(localStorage.getItem('novex-practice-balance')); if (v > 0) setPractice(v); }, []);
+  const commitPractice = (v: number) => { const r = Math.max(0, Math.round(v * 100) / 100); setPractice(r); localStorage.setItem('novex-practice-balance', String(r)); };
   const log = (m: string) => setLogs((l) => [...l.slice(-80), `[${stamp()}] ${m}`]);
   useEffect(() => { setLogs([`[${stamp()}] Execution engine ready. Configure a bot and start trading.`, `[${stamp()}] Connected to Binance WebSocket stream for BTC/USD.`]); }, []);
   useEffect(() => { if (status !== 'Running') return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [status]);
@@ -60,7 +63,9 @@ function TradeLive() {
   const btc = tickers['BTCUSDT'];
   const botName = BOTS.find((b) => b.id === bot)?.name;
   const running = status === 'Running';
-  const pnl = running && entry && live ? stake * (live.price / entry - 1) : frozenPnl;
+  const FEE = 0.001;
+  const pnl = running && entry && live ? stake * (live.price / entry) * (1 - FEE) - stake * (1 + FEE) : frozenPnl;
+  const liveBalance = practice + (status === 'Stopped' ? 0 : pnl);
   const roi = stake ? (pnl / stake) * 100 : 0;
   const signed = (v: number) => `${v >= 0 ? '+' : '-'}${money(Math.abs(v))}`;
   const tone = (v: number) => (v >= 0 ? 'text-app-up' : 'text-app-down');
@@ -68,6 +73,7 @@ function TradeLive() {
   const clock = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
 
   const finish = (reason: string, finalPnl: number) => {
+    commitPractice(practice + finalPnl);
     setStatus('Stopped'); setFrozenPnl(finalPnl); setEntry(null); setSessions((n) => n + 1); setLastClosed(finalPnl);
     if (finalPnl > 0) setWins((n) => n + 1);
     log(`Session closed (${reason}). Result ${signed(finalPnl)}.`);
@@ -86,7 +92,7 @@ function TradeLive() {
 
   const save = () => {
     if (done < 3) { setNotice('Select the bot type, trading pair, and a valid trading amount before starting.'); return; }
-    if (stake > wallet.balance) { setNotice(`Trade amount exceeds your available balance of ${money(wallet.balance)}.`); return; }
+    if (stake > practice) { setNotice(`Trade amount exceeds your available balance of ${money(practice)}.`); return; }
     setSaved(true); setNotice('Configuration saved. Ready to start.');
     log(`Configuration saved: ${botName}, ${pair}, ${money(stake)}.`);
   };
@@ -98,11 +104,11 @@ function TradeLive() {
     log(`${kind === 'tp' ? 'Take profit' : 'Stop loss'} set at ${money(v)}.`);
   };
   const start = () => {
-    if (stake > wallet.balance) { setNotice('Insufficient balance. Deposit funds into your wallet before starting the bot.'); log(`Start rejected: available balance ${money(wallet.balance)}.`); return; }
+    if (status === 'Stopped' && stake > practice) { setNotice('Insufficient practice balance.'); log(`Start rejected: available balance ${money(practice)}.`); return; }
     if (!live) { setNotice('Waiting for the live price feed. Try again in a moment.'); return; }
     if (status === 'Paused' && entry) { setStatus('Running'); log('Bot resumed.'); return; }
     setEntry(live.price); lastLogPrice.current = live.price; setFrozenPnl(0); setStartedAt(Date.now()); setStatus('Running'); setNotice('Bot is running.');
-    log(`${botName} started on ${pair}. Entry price ${money(live.price)}, stake ${money(stake)}.`);
+    log(`${botName} started on ${pair}. Market BUY filled at ${money(live.price)}, qty ${(stake / live.price).toFixed(6)}, fee ${money(stake * FEE)}.`);
     log(`Limits: take profit ${tp ? money(tp) : 'not set'}, stop loss ${sl ? money(sl) : 'not set'}.`);
   };
   const pause = () => { setFrozenPnl(pnl); setStatus('Paused'); log(`Bot paused. P/L ${signed(pnl)}.`); };
@@ -141,7 +147,7 @@ function TradeLive() {
               <select id="pair" value={pair} onChange={(e) => { setPair(e.target.value); setSaved(false); }} className="w-full rounded-lg border border-app-border bg-app-card px-3 py-2 text-xs"><option value="">Select trading pair</option>{PAIRS.map((p) => <option key={p.symbol} value={p.label}>{p.label}</option>)}</select>
               <label className="app-label block text-[10px]" htmlFor="amount">Trade Amount</label>
               <input id="amount" type="number" min="0" value={amount} onChange={(e) => { setAmount(e.target.value); setSaved(false); }} placeholder="Enter investment amount" className="w-full rounded-lg border border-app-border bg-app-card px-3 py-2 text-xs" />
-              <p className="text-[10px] text-app-muted">Available: {money(wallet.balance)}</p>
+              <p className="text-[10px] text-app-muted">Practice balance: {money(practice)} <button type="button" disabled={status !== 'Stopped'} onClick={() => { commitPractice(10000); log('Practice balance reset to $10,000.00.'); }} className="ml-2 text-app-accent underline">Reset</button></p>
             </div>
           </fieldset>
           <Button variant="ghost" disabled={status !== 'Stopped'} onClick={save} className="h-10 w-full justify-center border border-app-brand bg-app-brand text-app-ink-text hover:bg-app-brand/90 sm:w-auto"><ShieldCheck className="h-4 w-4" />Save Configuration</Button>
@@ -160,7 +166,7 @@ function TradeLive() {
           </div>
         </div>
         <div className="grid grid-cols-2 content-start gap-3 xl:grid-cols-3">
-          <Mini label="Portfolio Balance" value={money(wallet.balance)} tone="text-app-brand" />
+          <Mini label="Practice Balance" value={money(liveBalance)} tone={status === 'Stopped' ? 'text-app-brand' : tone(pnl)} />
           <Mini label="Trade Stake" value={money(stake)} />
           <Mini label="Stake + P/L" value={money(stake + pnl)} tone={tone(pnl)} />
           <Mini label="Sessions Completed" value={String(sessions)} tone="text-app-up" />
