@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canonicalJson, depositInput, DEPOSIT_NETWORKS, settledCredit } from '@/lib/deposit-rules';
+import { readFileSync } from 'node:fs';
+import { verifyIpn } from '@/lib/nowpayments.server';
 
 describe('NOWPayments deposits', () => {
   it('supports Bitcoin, USDT TRC20 and USDT ERC20', () => {
@@ -17,5 +19,17 @@ describe('NOWPayments deposits', () => {
   });
   it('sorts nested webhook keys consistently', () => {
     expect(canonicalJson({ z: 1, a: { y: 2, b: 3 } })).toBe('{"a":{"b":3,"y":2},"z":1}');
+  });
+  it('rejects missing or forged payment signatures', async () => {
+    expect(await verifyIpn({ payment_id: 123 }, null, 'unit-test-only')).toBe(false);
+    expect(await verifyIpn({ payment_id: 123 }, '0'.repeat(128), 'unit-test-only')).toBe(false);
+  });
+  it('prevents customer credit writes and duplicate deposit credits', () => {
+    const sql = readFileSync('drizzle/migrations/0001_create_crypto_deposits.sql', 'utf8');
+    expect(sql).toContain('deposit_id uuid UNIQUE NOT NULL');
+    expect(sql).toContain('FOR UPDATE;');
+    expect(sql).toContain('ON CONFLICT (deposit_id) DO NOTHING');
+    expect(sql).toContain('REVOKE ALL ON FUNCTION public.apply_deposit_status(text,text,numeric) FROM PUBLIC, anon, authenticated');
+    expect(sql).not.toMatch(/GRANT (ALL|INSERT|UPDATE).*TO authenticated/);
   });
 });
