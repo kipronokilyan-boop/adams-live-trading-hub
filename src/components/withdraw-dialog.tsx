@@ -29,7 +29,7 @@ export function WithdrawDialog({ open, onOpenChange, balance }: { open: boolean;
   };
   const confirm = async () => {
     setBusy(true);
-    const res = await submit({ data: { network, address, amount } });
+    const res = await submit({ data: { network, address, amount: Number(amount) } });
     setBusy(false);
     if (res.error) { setError(res.error); setStep('form'); return; }
     await qc.invalidateQueries({ queryKey: ['wallet'] });
