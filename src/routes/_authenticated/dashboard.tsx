@@ -1,14 +1,19 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Activity, ArrowUpRight, DollarSign, TrendingUp } from 'lucide-react';
 import { AppShell, StatCard, useDisplayName } from '@/components/app-shell';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { walletQuery } from '@/lib/wallet-query';
 
 export const Route = createFileRoute('/_authenticated/dashboard')({
   head: () => ({ meta: [{ title: 'Dashboard | NovexTrade' }, { name: 'description', content: 'Your NovexTrade live account center: portfolio, P&L and balance.' }, { property: 'og:title', content: 'Dashboard | NovexTrade' }, { property: 'og:description', content: 'Your NovexTrade live account center.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(walletQuery),
   component: Dashboard,
 });
 
 function Dashboard() {
   const name = useDisplayName();
+  const { data: wallet } = useSuspenseQuery(walletQuery);
+  const balance = `$${wallet.balance.toFixed(2)}`;
   return (
     <AppShell>
       <section className="app-hero relative rounded-[2rem] p-6 sm:p-10">
@@ -18,9 +23,9 @@ function Dashboard() {
         <Link to="/trade-live" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-app-accent px-6 py-3 font-semibold text-app-ink sm:absolute sm:right-10 sm:top-9 sm:mt-0">Go To Bot <ArrowUpRight className="h-4 w-4" /></Link>
       </section>
       <section className="grid gap-5 md:grid-cols-3">
-        <StatCard label="Total Portfolio Value" value="$0.00" note="Updates live with the shared trading balance" icon={<DollarSign />} />
+        <StatCard label="Total Portfolio Value" value={balance} note="Updates live with the shared trading balance" icon={<DollarSign />} />
         <StatCard label="Total P&L" value="$0.00" note="0.00% realized return" icon={<TrendingUp />} />
-        <StatCard label="Available Balance" value="$0.00" note="Synced live across dashboard, wallet, and Trade Live" icon={<Activity />} />
+        <StatCard label="Available Balance" value={balance} note="Synced live across dashboard, wallet, and Trade Live" icon={<Activity />} />
       </section>
       <section className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
         <div className="app-card p-5 sm:p-8">

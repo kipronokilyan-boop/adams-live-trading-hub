@@ -13,8 +13,9 @@ export const depositInput = z.object({
 
 export function canonicalJson(value: unknown): string {
   function sort(v: unknown): unknown {
-    if (Array.isArray(v)) return v.map(sort);
-    if (v !== null && typeof v === 'object') return Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)).map(([k, val]) => [k, sort(val)]));
+    // Match the provider's recursive sortObject recipe, including its handling
+    // of object-valued arrays; do not substitute a different JSON standard.
+    if (v !== null && typeof v === 'object') return Object.fromEntries(Object.keys(v).sort().map((k) => [k, sort((v as Record<string, unknown>)[k])]));
     return v;
   }
   return JSON.stringify(sort(value));
