@@ -17,7 +17,7 @@ export async function nowpayments(path: string, body?: Record<string, unknown>) 
   const response = await fetch(`https://connector-gateway.lovable.dev/udc_nowpayments/v1/${path}`, {
     method: body ? 'POST' : 'GET',
     headers: { Authorization: `Bearer ${gatewayKey}`, 'X-Connection-Api-Key': key, 'Content-Type': 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
+    ...(body ? { body: JSON.stringify(body) } : {}),
   });
   if (!response.ok) {
     const text = await response.text();
