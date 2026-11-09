@@ -5,9 +5,10 @@ export const DEPOSIT_NETWORKS = [
   { code: 'usdttrc20', label: 'USDT TRC20', network: 'TRC20', coin: 'USDT' },
   { code: 'usdterc20', label: 'USDT ERC20', network: 'ERC20', coin: 'USDT' },
 ] as const;
+export const MIN_DEPOSIT_USD = 250;
 export const depositInput = z.object({
   currency: z.enum(['btc', 'usdttrc20', 'usdterc20']),
-  amount: z.string().regex(/^\d+(\.\d{1,2})?$/).refine((v) => Number(v) > 0 && Number(v) <= 9999999999999999, 'Enter a valid USD amount.'),
+  amount: z.string().regex(/^\d+(\.\d{1,2})?$/).refine((v) => Number(v) >= MIN_DEPOSIT_USD && Number(v) <= 9999999999999999, 'Minimum deposit is $250.'),
   requestId: z.string().uuid(),
 });
 
