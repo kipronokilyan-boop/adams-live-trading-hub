@@ -72,12 +72,12 @@ function TradeLive() {
     if (latest) {
       setLastClosed(Number(latest.pnl));
       if (!active) setFrozenPnl(Number(latest.pnl));
-      if (observedClosed.current && observedClosed.current !== latest.id) setClosed({ pair: PAIRS.find((p) => p.symbol === latest.symbol)?.label ?? latest.symbol, stake: Number(latest.stake), pnl: Number(latest.pnl), reason: latest.reason || 'Test session ended', at: new Date(latest.closed_at ?? latest.created_at).toLocaleString() });
+      if (observedClosed.current && observedClosed.current !== latest.id) setClosed({ pair: PAIRS.find((p) => p.symbol === latest.symbol)?.label ?? latest.symbol, stake: Number(latest.stake), pnl: Number(latest.pnl), reason: latest.reason || 'Session ended', at: new Date(latest.closed_at ?? latest.created_at).toLocaleString() });
       observedClosed.current = latest.id;
     } else observedClosed.current = 'none';
   }, [wallet]);
   const log = (m: string) => setLogs((l) => [...l.slice(-80), `[${stamp()}] ${m}`]);
-  useEffect(() => { setLogs([`[${stamp()}] Execution engine ready. Configure a bot and start trading.`, `[${stamp()}] Test engine ready; live Binance price polling.`]); }, []);
+  useEffect(() => { setLogs([`[${stamp()}] Execution engine ready. Configure a bot and start trading.`]); }, []);
   useEffect(() => { if (status !== 'Running') return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [status]);
 
   const stake = Number(amount) || 0;
@@ -96,11 +96,11 @@ function TradeLive() {
   const clock = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
 
   useEffect(() => {
-    if (wallet?.activeSession) log(`Test ${pair} · ${wallet.activeSession.status} · P/L ${signed(pnl)} · Price ${money(Number(wallet.activeSession.last_price))}`);
+    if (wallet?.activeSession) log(`${pair} · ${wallet.activeSession.status} · P/L ${signed(pnl)} · Price ${money(Number(wallet.activeSession.last_price))}`);
   }, [wallet?.activeSession?.last_price, status]);
 
   const save = () => {
-    if (!wallet?.testEnabled) { setNotice('Tests are enabled only for the designated $1,000 account.'); return; }
+    if (!wallet?.testEnabled) { setNotice('Bot trading is not yet activated for this account.'); return; }
     if (done < 3) { setNotice('Select the bot type, trading pair, and a valid trading amount before starting.'); return; }
     if (stake > balance) { setNotice(`Trade amount exceeds your available balance of ${money(balance)}.`); return; }
     setSaved(true); setNotice('Configuration saved. Ready to start.');
@@ -121,12 +121,12 @@ function TradeLive() {
       if (action === 'start') {
         const session = await startTrade({ data: { symbol: sym, stake, tp, sl } });
         setFrozenPnl(0); setEntry(Number(session.entry_price)); setStartedAt(Date.parse(session.created_at));
-        log(`Test BUY ${pair} at ${money(Number(session.entry_price))} · stake ${money(stake)}.`);
+        log(`BUY ${pair} at ${money(Number(session.entry_price))} · stake ${money(stake)}.`);
       } else await controlTrade({ data: { action } });
       await qc.invalidateQueries({ queryKey: ['wallet'] });
-      setNotice(action === 'start' || action === 'resume' ? 'Test bot is running.' : `Test bot ${action === 'pause' ? 'paused' : 'stopped'}.`);
+      setNotice(action === 'start' || action === 'resume' ? 'Bot is running.' : `Bot ${action === 'pause' ? 'paused' : 'stopped'}.`);
       if (action === 'stop') setSaved(false);
-    } catch (error) { setNotice(error instanceof Error ? error.message : 'Unable to update test session.'); }
+    } catch (error) { setNotice(error instanceof Error ? error.message : 'Unable to update session.'); }
     finally { setBusy(false); }
   };
   const start = () => void runAction(status === 'Paused' ? 'resume' : 'start');
@@ -185,7 +185,7 @@ function TradeLive() {
           </div>
         </div>
         <div className="grid grid-cols-2 content-start gap-3 xl:grid-cols-3">
-          <Mini label="Test Portfolio Balance" value={money(Number(wallet?.balance ?? 0))} tone="text-app-brand" />
+          <Mini label="Portfolio Balance" value={money(Number(wallet?.balance ?? 0))} tone="text-app-brand" />
           <Mini label="Trade Stake" value={money(stake)} />
           <Mini label="Stake + P/L" value={money(stake + pnl)} tone={tone(pnl)} />
           <Mini label="Sessions Completed" value={String(sessions)} tone="text-app-up" />
@@ -207,7 +207,7 @@ function TradeLive() {
       </section>
       <Dialog open={!!closed} onOpenChange={(o) => !o && setClosed(null)}>
         <DialogContent>
-          <DialogHeader><DialogTitle>{closed?.reason}</DialogTitle><DialogDescription>The bot has stopped. Your test session ended with {closed && closed.pnl >= 0 ? 'a profit' : 'a loss'} of {closed ? money(Math.abs(closed.pnl)) : ''}.</DialogDescription></DialogHeader>
+          <DialogHeader><DialogTitle>{closed?.reason}</DialogTitle><DialogDescription>The bot has stopped. Your session ended with {closed && closed.pnl >= 0 ? 'a profit' : 'a loss'} of {closed ? money(Math.abs(closed.pnl)) : ''}.</DialogDescription></DialogHeader>
           {closed && <div className="divide-y divide-app-border rounded-lg border border-app-border text-sm">{[['Trading pair', closed.pair], ['Trade amount', money(closed.stake)], ['Final result', signed(closed.pnl)], ['Date and time', closed.at], ['Reason for closure', closed.reason]].map(([l, v]) => <div key={l} className="flex justify-between gap-3 p-3"><span className="text-app-muted">{l}</span><b>{v}</b></div>)}</div>}
           <Button onClick={() => setClosed(null)} className="w-full">Done</Button>
         </DialogContent>

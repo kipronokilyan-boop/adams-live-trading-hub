@@ -12,13 +12,13 @@ export async function testPrice(symbol: string) {
 export async function updateTestSession(userId: string, action: 'tick' | 'pause' | 'resume' | 'stop' = 'tick') {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   const { data: session, error } = await supabaseAdmin.from('trading_test_sessions').select('*').eq('user_id', userId).neq('status', 'Stopped').maybeSingle();
-  if (error) throw new Error('Unable to load test session.');
+  if (error) throw new Error('Unable to load session.');
   if (!session || (session.status === 'Paused' && action === 'tick')) return session;
   const price = await testPrice(session.symbol);
   const pnl = testPnl(Number(session.stake), Number(session.entry_price), price);
   const reason = testLimitReason(pnl, session.tp === null ? null : Number(session.tp), session.sl === null ? null : Number(session.sl));
   const status = reason || action === 'stop' ? 'Stopped' : action === 'pause' ? 'Paused' : 'Running';
   const { error: settleError } = await supabaseAdmin.rpc('settle_test_session', { p_id: session.id, p_price: price, p_pnl: pnl, p_status: status, p_reason: reason ?? (action === 'stop' ? 'Stopped manually' : '') });
-  if (settleError) throw new Error('Unable to update test balance.');
+  if (settleError) throw new Error('Unable to update session.');
   return { ...session, last_price: price, pnl, status, reason };
 }

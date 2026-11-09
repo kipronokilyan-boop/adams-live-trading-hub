@@ -16,4 +16,4 @@
 - Keep crypto deposit credits in an owner-readable, server-written ledger and apply them atomically through a restricted reconciliation function; signed notifications and provider status must agree before funds become available.
 - Call NOWPayments through its linked connector only on the server; never expose connection credentials or trust browser-reported payment success.
 - Scope trading typography and visual refinements to the shared app shell, using locally hosted fonts and global semantic tokens; imported public and account pages retain their source styling.
-- Keep temporary account testing in owner-readable, server-written test accounts and sessions, settled atomically and never mixed into the real wallet ledger; enforce disabled deposits and withdrawals in server handlers and database triggers until explicitly switching back to connected real execution.
+- Bot sessions are recorded separately from the wallet ledger and never change wallet balances; deposits and withdrawals run normally (withdrawals need owner approval) until a real trading service is connected.

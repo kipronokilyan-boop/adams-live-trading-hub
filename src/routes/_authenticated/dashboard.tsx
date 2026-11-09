@@ -25,14 +25,14 @@ function Dashboard() {
   return (
     <AppShell>
       <section className="app-hero relative rounded-[2rem] p-6 sm:p-10">
-        <span className="inline-block rounded-full border border-app-accent/50 px-4 py-1 text-xs font-semibold tracking-[0.3em]">{wallet.testMode ? 'TEST ACCOUNT CENTER' : 'LIVE ACCOUNT CENTER'}</span>
+        <span className="inline-block rounded-full border border-app-accent/50 px-4 py-1 text-xs font-semibold tracking-[0.3em]">LIVE ACCOUNT CENTER</span>
         <h1 className="mt-5 text-3xl font-extrabold uppercase sm:text-5xl">Welcome {name}</h1>
         <p className="mt-5 max-w-3xl text-app-ink-text/90 sm:text-lg">Our advanced AI-powered trading system delivers smart market analysis, automated precision trading, and optimized profit opportunities designed to maximize user performance on every trade.</p>
         <Link to="/trade-live" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-app-accent px-6 py-3 font-semibold text-app-ink sm:absolute sm:right-10 sm:top-9 sm:mt-0">Go To Bot <ArrowUpRight className="h-4 w-4" /></Link>
       </section>
       <section className="grid gap-5 md:grid-cols-3">
-        <StatCard label={wallet.testEnabled ? "Test Portfolio Value" : "Total Portfolio Value"} value={balance} note="Updates live with the shared trading balance" icon={<DollarSign />} />
-        <StatCard label="Total P&L" value={`$${wallet.testPnl.toFixed(2)}`} note="Test session results" icon={<TrendingUp />} />
+        <StatCard label="Total Portfolio Value" value={balance} note="Updates live with the shared trading balance" icon={<DollarSign />} />
+        <StatCard label="Total P&L" value={`$${wallet.testPnl.toFixed(2)}`} note="Bot session results" icon={<TrendingUp />} />
         <StatCard label="Available Balance" value={balance} note="Synced live across dashboard, wallet, and Trade Live" icon={<Activity />} />
       </section>
       <section className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
