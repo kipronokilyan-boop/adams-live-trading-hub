@@ -460,7 +460,7 @@ function TradeLive() {
         </div>
         <div className="grid grid-cols-2 content-start gap-3 xl:grid-cols-3">
           <Mini
-            label="Simulated Balance (not real)"
+            label="Balance"
             value={money(Number(wallet?.simBalance ?? wallet?.balance ?? 0))}
             tone="text-app-brand"
           />
