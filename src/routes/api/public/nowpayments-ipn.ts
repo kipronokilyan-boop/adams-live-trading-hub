@@ -1,8 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { ACCOUNT_TEST_MODE } from '@/lib/test-trading-rules';
 
 export const Route = createFileRoute('/api/public/nowpayments-ipn')({
   server: { handlers: {
     POST: async ({ request }) => {
+      if (ACCOUNT_TEST_MODE) return new Response('Deposits disabled during testing', { status: 503 });
       const secret = process.env['NOWPAYMENTS_IPN_SECRET'];
       if (!secret) return new Response('Payment notifications not configured', { status: 503 });
       const raw = await request.text();
