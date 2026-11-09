@@ -71,6 +71,7 @@ function TradeLive() {
     const latest = completed[0];
     if (latest) {
       setLastClosed(Number(latest.pnl));
+      if (!active) setFrozenPnl(Number(latest.pnl));
       if (observedClosed.current && observedClosed.current !== latest.id) setClosed({ pair: PAIRS.find((p) => p.symbol === latest.symbol)?.label ?? latest.symbol, stake: Number(latest.stake), pnl: Number(latest.pnl), reason: latest.reason || 'Test session ended', at: new Date(latest.closed_at ?? latest.created_at).toLocaleString() });
       observedClosed.current = latest.id;
     } else observedClosed.current = 'none';
@@ -95,7 +96,7 @@ function TradeLive() {
   const clock = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
 
   useEffect(() => {
-    if (wallet?.activeSession) log(`Test ${pair} · ${status} · P/L ${signed(pnl)} · Price ${money(Number(wallet.activeSession.last_price))}`);
+    if (wallet?.activeSession) log(`Test ${pair} · ${wallet.activeSession.status} · P/L ${signed(pnl)} · Price ${money(Number(wallet.activeSession.last_price))}`);
   }, [wallet?.activeSession?.last_price, status]);
 
   const save = () => {
