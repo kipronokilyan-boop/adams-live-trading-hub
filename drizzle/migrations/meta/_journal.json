@@ -29,6 +29,13 @@
       "when": 1794221279207,
       "tag": "0003_isolated_account_test_trading",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794221412755,
+      "tag": "0004_block_live_credits_during_tests",
+      "breakpoints": true
     }
   ]
 }
