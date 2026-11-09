@@ -30,12 +30,12 @@ export const getWallet = createServerFn({ method: 'GET' }).middleware([requireSu
     context.supabase.from('trading_test_accounts').select('*').eq('user_id', context.userId).maybeSingle(),
     context.supabase.from('trading_test_sessions').select('*').eq('user_id', context.userId).order('created_at', { ascending: false }),
   ]);
-  if (account.error || sessions.error) throw new Error('Unable to load test balance.');
+  if (account.error || sessions.error) throw new Error('Unable to load account.');
   const trades = sessions.data ?? [];
   const activeSession = trades.find((s) => s.status !== 'Stopped') ?? null;
   const testPnl = trades.reduce((sum, s) => sum + Number(s.pnl), 0);
   const testBalance = account.data ? Number(account.data.balance_usd) + Number(activeSession?.pnl ?? 0) : null;
-  return { deposits: shown, withdrawals: withdrawals.data ?? [], deposited: credited, withdrawn: held, balance: testBalance ?? Math.round((credited - held) * 100) / 100, testMode: ACCOUNT_TEST_MODE, testEnabled: !!account.data, testPnl, testSessions: trades, activeSession, priceError, settledBalance: account.data ? Number(account.data.balance_usd) : credited - held };
+  return { deposits: shown, withdrawals: withdrawals.data ?? [], deposited: credited, withdrawn: held, balance: Math.round((credited - held) * 100) / 100, testMode: ACCOUNT_TEST_MODE, testEnabled: !!account.data, testPnl, testSessions: trades, activeSession, priceError, settledBalance: credited - held };
 });
 
 export const createDeposit = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
