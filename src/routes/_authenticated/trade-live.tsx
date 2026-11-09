@@ -49,7 +49,7 @@ function TradeLive() {
   const [now, setNow] = useState(Date.now());
   const lastLogPrice = useRef<number | null>(null);
   const { data: wallet } = useQuery(walletQuery);
-  const balance = Number(wallet?.settledBalance ?? 0);
+  const balance = Number(wallet?.simBalance ?? wallet?.settledBalance ?? 0);
   const qc = useQueryClient();
   const startTrade = useServerFn(startTestTrade);
   const controlTrade = useServerFn(controlTestTrade);

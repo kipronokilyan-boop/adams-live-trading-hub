@@ -80,7 +80,7 @@ function Wallet() {
           {!records.length && !wallet.withdrawals.length && <div className="grid place-items-center gap-2 p-10 text-center"><AlertCircle className="h-6 w-6 text-app-ink-muted" /><p className="text-sm font-semibold">{wallet.deposits.length ? 'No matching transactions' : 'No transactions yet'}</p></div>}
         </div>
       </section>
-      {wallet.testEnabled && <section className="space-y-3"><h2 className="text-lg font-bold">Bot Trading History</h2>{wallet.testSessions.map((s) => <div key={s.id} className="app-card flex flex-wrap justify-between gap-3 p-4 text-sm"><span>{s.symbol} · {s.status} · {s.reason}</span><b className={Number(s.pnl) >= 0 ? 'text-app-up' : 'text-app-down'}>{Number(s.pnl) >= 0 ? '+' : '-'}${Math.abs(Number(s.pnl)).toFixed(2)}</b></div>)}</section>}
+      {wallet.testEnabled && <section className="space-y-3"><h2 className="text-lg font-bold">Bot Trading History <span className="text-xs font-semibold text-app-warn">(simulated — not real)</span></h2>{wallet.testSessions.map((s) => <div key={s.id} className="app-card flex flex-wrap justify-between gap-3 p-4 text-sm"><span>{s.symbol} · {s.status} · {s.reason}</span><b className={Number(s.pnl) >= 0 ? 'text-app-up' : 'text-app-down'}>{Number(s.pnl) >= 0 ? '+' : '-'}${Math.abs(Number(s.pnl)).toFixed(2)}</b></div>)}</section>}
       <WithdrawDialog open={withdrawOpen} onOpenChange={setWithdrawOpen} balance={wallet.balance} />
       <DepositDialog open={depositOpen} onOpenChange={setDepositOpen} initial={selected} />
     </AppShell>
