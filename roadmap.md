@@ -1,4 +1,5 @@
 # Trading workflow references
+- [ ] Enable persistent $1,000 account-only test trading, live marked balances and TP/SL; block real money movement during tests.
 - [ ] Refine signed-in app typography, surfaces, navigation and phone layouts without changing trading or deposit rules.
 - [x] Analyze uploaded screenshots and video for GainwiseFX bot setup, execution, deposit, and withdrawal flows.
 - [ ] Implement reference-matched real trading and owner-approved withdrawals; waiting for the trading execution service and strategy rules.
