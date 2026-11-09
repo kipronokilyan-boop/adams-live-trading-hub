@@ -106,6 +106,88 @@ export type Database = {
         }
         Relationships: []
       }
+      trading_test_accounts: {
+        Row: {
+          balance_usd: number
+          initial_usd: number
+          user_id: string
+        }
+        Insert: {
+          balance_usd: number
+          initial_usd: number
+          user_id: string
+        }
+        Update: {
+          balance_usd?: number
+          initial_usd?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trading_test_accounts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trading_test_sessions: {
+        Row: {
+          closed_at: string | null
+          created_at: string
+          entry_price: number
+          id: string
+          last_price: number
+          pnl: number
+          reason: string | null
+          sl: number | null
+          stake: number
+          status: string
+          symbol: string
+          tp: number | null
+          user_id: string
+        }
+        Insert: {
+          closed_at?: string | null
+          created_at?: string
+          entry_price: number
+          id?: string
+          last_price: number
+          pnl?: number
+          reason?: string | null
+          sl?: number | null
+          stake: number
+          status?: string
+          symbol: string
+          tp?: number | null
+          user_id: string
+        }
+        Update: {
+          closed_at?: string | null
+          created_at?: string
+          entry_price?: number
+          id?: string
+          last_price?: number
+          pnl?: number
+          reason?: string | null
+          sl?: number | null
+          stake?: number
+          status?: string
+          symbol?: string
+          tp?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trading_test_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "trading_test_accounts"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       wallet_ledger: {
         Row: {
           amount_usd: number
@@ -198,6 +280,16 @@ export type Database = {
       request_withdrawal: {
         Args: { p_address: string; p_amount: number; p_network: string }
         Returns: string
+      }
+      settle_test_session: {
+        Args: {
+          p_id: string
+          p_pnl: number
+          p_price: number
+          p_reason: string
+          p_status: string
+        }
+        Returns: undefined
       }
     }
     Enums: {

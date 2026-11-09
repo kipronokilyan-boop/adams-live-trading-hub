@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { canonicalJson, settledCredit } from './deposit-rules';
+import { ACCOUNT_TEST_MODE } from './test-trading-rules';
 
 const numeric = z.union([z.number(), z.string()]).transform(Number).refine(Number.isFinite);
 export const paymentSchema = z.object({
@@ -28,6 +29,7 @@ export async function nowpayments(path: string, body?: Record<string, unknown>) 
 }
 
 export async function reconcilePayment(paymentId: string) {
+  if (ACCOUNT_TEST_MODE) throw new Error('Deposits disabled during testing.');
   const p = paymentSchema.parse(await nowpayments(`payment/${encodeURIComponent(paymentId)}`));
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   const { data: d, error } = await supabaseAdmin.from('crypto_deposits').select('*').eq('payment_id', paymentId).single();

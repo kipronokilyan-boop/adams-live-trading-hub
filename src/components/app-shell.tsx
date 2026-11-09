@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { BriefcaseBusiness, ChevronDown, Clock, CreditCard, LogOut, Menu, MessageCircle, Moon, TrendingUp, User, X } from 'lucide-react';
 import { useAuthSession, useSignOut } from '@/components/auth-session';
 import { Button } from '@/components/ui/button';
+import { ACCOUNT_TEST_MODE } from '@/lib/test-trading-rules';
 
 const nav = [
   { to: '/dashboard', label: 'Dashboard', icon: BriefcaseBusiness },
@@ -68,7 +69,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </nav>
         )}
       </header>
-      <main className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 pb-24 sm:px-8 sm:py-8">{children}</main>
+      <main className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 pb-24 sm:px-8 sm:py-8">{ACCOUNT_TEST_MODE && <p className="border-b border-app-border pb-3 text-sm font-semibold text-app-warn">TEST MODE · Simulated trading · Deposits and withdrawals disabled</p>}{children}</main>
       <Link to="/contact" aria-label="Chat with support" className="app-support fixed bottom-5 right-5 grid h-12 w-12 place-items-center rounded-full bg-app-brand text-app-ink-text"><MessageCircle className="h-5 w-5" /></Link>
     </div>
   );

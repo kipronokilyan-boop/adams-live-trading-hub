@@ -17,7 +17,7 @@ function Dashboard() {
   const live = ['waiting','confirming','confirmed','sending','partially_paid'];
   const pendingCount = wallet.deposits.filter((d) => live.includes(d.status)).length + wallet.withdrawals.filter((w) => w.status === 'pending').length;
   const completedCount = wallet.deposits.filter((d) => d.status === 'finished').length + wallet.withdrawals.filter((w) => w.status === 'approved' || w.status === 'paid').length;
-  const counts: Record<string, number> = { 'Pending Transactions': pendingCount, 'Completed Transactions': completedCount, 'Winning Trades': 0 };
+  const counts: Record<string, number> = { 'Pending Transactions': pendingCount, 'Completed Transactions': completedCount, 'Winning Trades': wallet.testSessions.filter((s) => s.status === 'Stopped' && Number(s.pnl) > 0).length };
   const feed = [
     ...wallet.deposits.map((d) => ({ id: d.id, at: d.created_at, text: `Deposit $${Number(d.requested_usd).toFixed(2)} · ${d.status === 'finished' ? 'Completed' : d.status}` })),
     ...wallet.withdrawals.map((w) => ({ id: w.id, at: w.created_at, text: `Withdrawal $${Number(w.amount_usd).toFixed(2)} · ${w.status === 'pending' ? 'Pending approval' : w.status}` })),
@@ -25,14 +25,14 @@ function Dashboard() {
   return (
     <AppShell>
       <section className="app-hero relative rounded-[2rem] p-6 sm:p-10">
-        <span className="inline-block rounded-full border border-app-accent/50 px-4 py-1 text-xs font-semibold tracking-[0.3em]">LIVE ACCOUNT CENTER</span>
+        <span className="inline-block rounded-full border border-app-accent/50 px-4 py-1 text-xs font-semibold tracking-[0.3em]">{wallet.testMode ? 'TEST ACCOUNT CENTER' : 'LIVE ACCOUNT CENTER'}</span>
         <h1 className="mt-5 text-3xl font-extrabold uppercase sm:text-5xl">Welcome {name}</h1>
         <p className="mt-5 max-w-3xl text-app-ink-text/90 sm:text-lg">Our advanced AI-powered trading system delivers smart market analysis, automated precision trading, and optimized profit opportunities designed to maximize user performance on every trade.</p>
         <Link to="/trade-live" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-app-accent px-6 py-3 font-semibold text-app-ink sm:absolute sm:right-10 sm:top-9 sm:mt-0">Go To Bot <ArrowUpRight className="h-4 w-4" /></Link>
       </section>
       <section className="grid gap-5 md:grid-cols-3">
-        <StatCard label="Total Portfolio Value" value={balance} note="Updates live with the shared trading balance" icon={<DollarSign />} />
-        <StatCard label="Total P&L" value="$0.00" note="0.00% realized return" icon={<TrendingUp />} />
+        <StatCard label={wallet.testEnabled ? "Test Portfolio Value" : "Total Portfolio Value"} value={balance} note="Updates live with the shared trading balance" icon={<DollarSign />} />
+        <StatCard label="Total P&L" value={`$${wallet.testPnl.toFixed(2)}`} note="Test session results" icon={<TrendingUp />} />
         <StatCard label="Available Balance" value={balance} note="Synced live across dashboard, wallet, and Trade Live" icon={<Activity />} />
       </section>
       <section className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
@@ -40,7 +40,7 @@ function Dashboard() {
           <h2 className="text-2xl font-bold">Activity Summary</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {[['Pending Transactions', 'text-app-warn'], ['Completed Transactions', 'text-app-up'], ['Winning Trades', 'text-app-text']].map(([l, t]) => (
-              <div key={l} className="rounded-2xl border border-app-border bg-app-soft p-5"><p className="app-label">{l}</p><p className={`mt-3 text-3xl font-bold ${t}`}>{counts[l!]}</p></div>
+              <div key={l} className="rounded-2xl border border-app-border bg-app-soft p-5"><p className="app-label">{l}</p><p className={`mt-3 text-3xl font-bold ${t}`}>{counts[l ?? '']}</p></div>
             ))}
           </div>
         </div>
