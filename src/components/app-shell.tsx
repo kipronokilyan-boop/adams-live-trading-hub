@@ -134,7 +134,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       </header>
       <main className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 pb-24 sm:px-8 sm:py-8">
-        {ACCOUNT && <p className="border-b border-app-border pb-3 text-sm font-semibold text-app-warn"></p>}
         {children}
       </main>
       <Link
