@@ -5,8 +5,16 @@ import { PAIRS } from './market';
 
 const config = z.object({ symbol: z.string().refine((s) => PAIRS.some((p) => p.symbol === s)), stake: z.number().positive().finite(), tp: z.number().positive().finite().nullable(), sl: z.number().positive().finite().nullable() }).refine((v) => v.sl === null || v.sl <= v.stake, 'Stop loss exceeds stake.');
 export const startTestTrade = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator((v: z.infer<typeof config>) => config.parse(v)).handler(async ({ data, context }) => {
-  const { data: account } = await context.supabase.from('trading_test_accounts').select('*').eq('user_id', context.userId).maybeSingle();
-  if (!account) throw new Error('Bot trading is not yet activated for this account.');
+  const { supabaseAdmin: admin } = await import('@/integrations/supabase/client.server');
+  let { data: account } = await context.supabase.from('trading_test_accounts').select('*').eq('user_id', context.userId).maybeSingle();
+  if (!account) {
+    const [l, w] = await Promise.all([context.supabase.from('wallet_ledger').select('amount_usd').eq('user_id', context.userId), context.supabase.from('withdrawal_requests').select('amount_usd,status').eq('user_id', context.userId)]);
+    const real = (l.data ?? []).reduce((a, r) => a + Number(r.amount_usd), 0) - (w.data ?? []).filter((x) => x.status !== 'rejected').reduce((a, x) => a + Number(x.amount_usd), 0);
+    const start = Math.max(0, Math.round(real * 100) / 100);
+    const created = await admin.from('trading_test_accounts').insert({ user_id: context.userId, initial_usd: start, balance_usd: start }).select().single();
+    if (created.error || !created.data) throw new Error('Unable to open simulated trading.');
+    account = created.data;
+  }
   if (data.stake > Number(account.balance_usd)) throw new Error('Insufficient balance.');
   const { testPrice } = await import('./test-trading.server');
   const price = await testPrice(data.symbol);
@@ -16,8 +24,6 @@ export const startTestTrade = createServerFn({ method: 'POST' }).middleware([req
   return session;
 });
 export const controlTestTrade = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator((v: { action: 'pause' | 'resume' | 'stop' }) => z.object({ action: z.enum(['pause','resume','stop']) }).parse(v)).handler(async ({ data, context }) => {
-  const { data: account } = await context.supabase.from('trading_test_accounts').select('user_id').eq('user_id', context.userId).maybeSingle();
-  if (!account) throw new Error('Bot trading is not yet activated for this account.');
   const { updateTestSession } = await import('./test-trading.server');
   return updateTestSession(context.userId, data.action);
 });

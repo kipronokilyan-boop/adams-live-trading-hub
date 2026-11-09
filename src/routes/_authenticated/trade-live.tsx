@@ -49,7 +49,7 @@ function TradeLive() {
   const [now, setNow] = useState(Date.now());
   const lastLogPrice = useRef<number | null>(null);
   const { data: wallet } = useQuery(walletQuery);
-  const balance = Number(wallet?.settledBalance ?? 0);
+  const balance = Number(wallet?.simBalance ?? wallet?.settledBalance ?? 0);
   const qc = useQueryClient();
   const startTrade = useServerFn(startTestTrade);
   const controlTrade = useServerFn(controlTestTrade);
@@ -100,7 +100,6 @@ function TradeLive() {
   }, [wallet?.activeSession?.last_price, status]);
 
   const save = () => {
-    if (!wallet?.testEnabled) { setNotice('Bot trading is not yet activated for this account.'); return; }
     if (done < 3) { setNotice('Select the bot type, trading pair, and a valid trading amount before starting.'); return; }
     if (stake > balance) { setNotice(`Trade amount exceeds your available balance of ${money(balance)}.`); return; }
     setSaved(true); setNotice('Configuration saved. Ready to start.');
@@ -140,6 +139,7 @@ function TradeLive() {
         <div>
           <div className="flex gap-2"><span className="rounded-full bg-app-card px-3 py-1 text-[10px] font-semibold tracking-[0.2em] text-app-brand">SMART AI ENGINE</span><span className={`rounded-full bg-app-card px-3 py-1 text-[10px] font-semibold ${running ? 'text-app-up' : status === 'Paused' ? 'text-app-accent' : 'text-app-down'}`}><span className={running ? 'animate-pulse' : ''}>●</span> {status}{running ? ` · ${clock}` : ''}</span></div>
           <h1 className="mt-3 text-2xl font-bold">Trade <span className="text-app-down">Live</span></h1>
+          <p className="mt-2 rounded-md border border-app-warn/40 bg-app-warn/10 px-3 py-2 text-xs font-semibold text-app-warn">Simulated trades — not real. Bot results use live prices but no real orders are placed and your wallet balance is not changed.</p>
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
           <div className="app-card p-3 text-xs"><p className="text-app-muted">Latest AI Execution Summary</p><p className="mt-1">{lastClosed === null ? 'No trading session completed yet.' : <>Last session <b className={tone(lastClosed)}>{signed(lastClosed)}</b></>}</p></div>
@@ -186,7 +186,7 @@ function TradeLive() {
           </div>
         </div>
         <div className="grid grid-cols-2 content-start gap-3 xl:grid-cols-3">
-          <Mini label="Portfolio Balance" value={money(Number(wallet?.balance ?? 0))} tone="text-app-brand" />
+          <Mini label="Simulated Balance (not real)" value={money(Number(wallet?.simBalance ?? wallet?.balance ?? 0))} tone="text-app-brand" />
           <Mini label="Trade Stake" value={money(stake)} />
           <Mini label="Stake + P/L" value={money(stake + pnl)} tone={tone(pnl)} />
           <Mini label="Sessions Completed" value={String(sessions)} tone="text-app-up" />
