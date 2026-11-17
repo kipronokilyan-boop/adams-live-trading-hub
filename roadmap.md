@@ -1,3 +1,6 @@
+# Administration
+- [x] Create requested admin login, protected oversight dashboard, withdrawal reviews and audit history; verified admin login, all tabs, mobile layout, and ordinary-user denial.
+
 # Trading workflow references
 - [x] Restore deposits and withdrawals; remove test wording; bot results stay out of wallet balances.
 - [ ] Refine signed-in app typography, surfaces, navigation and phone layouts without changing trading or deposit rules.

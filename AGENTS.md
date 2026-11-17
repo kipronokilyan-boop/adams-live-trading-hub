@@ -17,3 +17,4 @@
 - Call NOWPayments through its linked connector only on the server; never expose connection credentials or trust browser-reported payment success.
 - Scope trading typography and visual refinements to the shared app shell, using locally hosted fonts and global semantic tokens; imported public and account pages retain their source styling.
 - Bot sessions are recorded separately from the wallet ledger and never change wallet balances; deposits and withdrawals run normally (withdrawals need owner approval) until a real trading service is connected.
+- Authorize admin operations through protected user_roles and a caller-scoped role check before loading privileged clients; withdrawal decisions are atomic and audited, and approval never implies a payout.
