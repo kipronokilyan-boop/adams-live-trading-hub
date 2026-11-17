@@ -43,6 +43,13 @@
       "when": 1794232610579,
       "tag": "0005_restore_deposits_withdrawals",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794913480255,
+      "tag": "0006_admin_access_and_withdrawal_review",
+      "breakpoints": true
     }
   ]
 }
