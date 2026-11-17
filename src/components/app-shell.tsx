@@ -12,10 +12,12 @@ import {
   TrendingUp,
   User,
   X,
+  ShieldCheck,
 } from "lucide-react";
 import { useAuthSession, useSignOut } from "@/components/auth-session";
 import { Button } from "@/components/ui/button";
-import { ACCOUNT_TEST_MODE } from "@/lib/test-trading-rules";
+import { useQuery } from "@tanstack/react-query";
+import { getAdminAccess } from "@/lib/admin.functions";
 
 const nav = [
   { to: "/dashboard", label: "Dashboard", icon: BriefcaseBusiness },
@@ -45,6 +47,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const signOut = useSignOut();
   const [menu, setMenu] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const { user } = useAuthSession();
+  const { data: isAdmin } = useQuery({ queryKey: ['admin-access', user?.id], queryFn: () => getAdminAccess(), enabled: Boolean(user), staleTime: 60000 });
   return (
     <div className="novex-app min-h-screen bg-app-bg text-app-text">
       <header className="sticky top-0 z-30 border-b border-app-border bg-app-card/95 backdrop-blur">
@@ -93,6 +97,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <User className="h-4 w-4" />
                     My Account
                   </Link>
+                  {isAdmin && <Link to="/admin" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-app-soft"><ShieldCheck className="h-4 w-4" />Administration</Link>}
                   <Button
                     variant="ghost"
                     onClick={() => void signOut()}
