@@ -1,5 +1,6 @@
 # Administration
-- [ ] Add verified NOWPayments credit adjustments with reference, review note, duplicate protection and audit history; check admin and wallet readback.
+- [x] Add verified NOWPayments credit adjustments with reference, review note, duplicate protection and atomic audit history; administrator unpaid-payment and wrong-owner rejection verified, 24 tests passed.
+- [ ] Verify successful admin credit and wallet readback; blocked by no finished, uncredited NOWPayments deposit (existing settled deposits are already credited).
 - [x] Create requested admin login, protected oversight dashboard, withdrawal reviews and audit history; verified admin login, all tabs, mobile layout, and ordinary-user denial.
 
 # Trading workflow references
