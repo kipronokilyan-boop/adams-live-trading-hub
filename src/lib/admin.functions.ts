@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
-import { requireAdminRole, reviewInput } from './admin-rules';
+import { requireAdminRole, reviewInput, creditInput } from './admin-rules';
 import type { z } from 'zod';
 
 export const getAdminAccess = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
@@ -39,4 +39,32 @@ export const reviewWithdrawal = createServerFn({ method: 'POST' }).middleware([r
     const result = await context.supabase.rpc('review_withdrawal', { p_id: data.id, p_decision: data.decision, p_note: data.note });
     if (result.error) throw new Error('Review failed. Refresh to check whether this request is still pending.');
     return { success: true };
+  });
+
+export const verifyAdminPayment = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: z.input<typeof creditInput>) => creditInput.parse(input))
+  .handler(async ({ data, context }) => {
+    const role = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
+    requireAdminRole(!role.error && role.data);
+    const { verifiedAdminPayment } = await import('./nowpayments.server');
+    const { amount } = await verifiedAdminPayment(data.userId, data.paymentId);
+    return { amount };
+  });
+
+export const creditVerifiedPayment = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: z.input<typeof creditInput>) => creditInput.parse(input))
+  .handler(async ({ data, context }) => {
+    const role = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
+    requireAdminRole(!role.error && role.data);
+    const { verifiedAdminPayment } = await import('./nowpayments.server');
+    const { payment } = await verifiedAdminPayment(data.userId, data.paymentId);
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const result = await supabaseAdmin.rpc('admin_credit_verified_payment', {
+      p_actor_id: context.userId, p_user_id: data.userId, p_payment_id: data.paymentId, p_note: data.note,
+      p_status: payment.payment_status, p_order_id: payment.order_id ?? '', p_currency: payment.pay_currency,
+      p_price_currency: payment.price_currency, p_requested: payment.price_amount, p_expected: payment.pay_amount,
+      p_paid: payment.actually_paid ?? 0,
+    });
+    if (result.error) throw new Error('Credit was not applied. Refresh to check whether this payment was already credited.');
+    return { amount: Number(result.data) };
   });
