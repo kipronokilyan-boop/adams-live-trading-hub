@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { canonicalJson, settledCredit } from './deposit-rules';
 import { ACCOUNT_TEST_MODE } from './test-trading-rules';
+import { requireMatchingPayment, requireUncreditedPayment } from './admin-rules';
 
 const numeric = z.union([z.number(), z.string()]).transform(Number).refine(Number.isFinite);
 export const paymentSchema = z.object({
@@ -39,6 +40,19 @@ export async function reconcilePayment(paymentId: string) {
   const status = p.payment_status === 'finished' && credit === 0 ? 'review' : p.payment_status;
   const { error: applyError } = await supabaseAdmin.rpc('apply_deposit_status', { p_payment_id: paymentId, p_status: status, p_credit_usd: credit });
   if (applyError) throw new Error('Could not update payment status.');
+}
+
+export async function verifiedAdminPayment(userId: string, paymentId: string) {
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const { data: deposit, error } = await supabaseAdmin.from('crypto_deposits').select('*').eq('payment_id', paymentId).eq('user_id', userId).single();
+  if (error || !deposit) throw new Error('No deposit with this payment ID belongs to the selected account.');
+  if (Number(deposit.credited_usd) > 0) throw new Error('This payment has already been credited.');
+  const payment = paymentSchema.parse(await nowpayments(`payment/${encodeURIComponent(paymentId)}`));
+  requireMatchingPayment(payment, deposit, userId);
+  requireUncreditedPayment(payment.payment_status, Number(deposit.credited_usd));
+  const amount = settledCredit(payment.payment_status, Number(deposit.requested_usd), Number(deposit.pay_amount), payment.actually_paid ?? 0);
+  if (amount <= 0) throw new Error('The full deposit amount has not settled. No balance was changed.');
+  return { payment, amount };
 }
 
 export async function verifyIpn(body: unknown, signature: string | null, secret: string) {

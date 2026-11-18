@@ -50,6 +50,13 @@
       "when": 1794913480255,
       "tag": "0006_admin_access_and_withdrawal_review",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794989013248,
+      "tag": "0007_audited_verified_payment_credit",
+      "breakpoints": true
     }
   ]
 }
