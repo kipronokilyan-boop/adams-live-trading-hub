@@ -326,6 +326,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_credit_verified_payment: {
+        Args: {
+          p_actor_id: string
+          p_currency: string
+          p_expected: number
+          p_note: string
+          p_order_id: string
+          p_paid: number
+          p_payment_id: string
+          p_price_currency: string
+          p_requested: number
+          p_status: string
+          p_user_id: string
+        }
+        Returns: number
+      }
       apply_deposit_status: {
         Args: { p_credit_usd: number; p_payment_id: string; p_status: string }
         Returns: boolean
