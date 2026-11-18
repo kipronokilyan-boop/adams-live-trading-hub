@@ -21,6 +21,6 @@ export function requireUncreditedPayment(status: string, credited: number) {
   if (credited > 0) throw new Error('This payment has already been credited.');
 }
 
-export function requireMatchingPayment(payment: { payment_id: string; order_id?: string; pay_currency: string; price_currency: string; price_amount: number; pay_amount: number }, deposit: { id: string; user_id: string; payment_id: string | null; pay_currency: string; requested_usd: number | string; pay_amount: number | string | null }, userId: string) {
+export function requireMatchingPayment(payment: { payment_id: string; order_id?: string | undefined; pay_currency: string; price_currency: string; price_amount: number; pay_amount: number }, deposit: { id: string; user_id: string; payment_id: string | null; pay_currency: string; requested_usd: number | string; pay_amount: number | string | null }, userId: string) {
   if (deposit.user_id !== userId || payment.payment_id !== deposit.payment_id || payment.order_id !== deposit.id || payment.pay_currency !== deposit.pay_currency || payment.price_currency !== 'usd' || payment.price_amount !== Number(deposit.requested_usd) || payment.pay_amount !== Number(deposit.pay_amount)) throw new Error('Payment details do not match this account’s deposit.');
 }
