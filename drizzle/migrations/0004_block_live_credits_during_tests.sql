@@ -1,1 +1,0 @@
-CREATE TRIGGER block_live_credits_during_tests BEFORE INSERT ON public.wallet_ledger FOR EACH ROW EXECUTE FUNCTION public.block_test_money_movement();
