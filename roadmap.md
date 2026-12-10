@@ -1,5 +1,5 @@
 # Reliability
-- [ ] Fix the Vercel dashboard crash: missing SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY server settings; local signed-in dashboard verified, but the connected Vercel account exposes no accessible project.
+- [x] Fix the Vercel dashboard crash: added the missing backend URL and publishable key, redeployed production, and verified the affected signed-in account loads at novextrade.vercel.app/dashboard.
 - [x] Replace the Vercel token with Full Account scope; Vercel accepted the credential and exposed the NovexTrade project.
 
 # Administration
