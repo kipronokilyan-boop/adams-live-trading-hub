@@ -1,6 +1,6 @@
 # Reliability
 - [ ] Fix the Vercel dashboard crash: missing SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY server settings; local signed-in dashboard verified, but the connected Vercel account exposes no accessible project.
-- [ ] Replace the Vercel token with Full Account scope: project/team-scoped token validation returns Vercel's "User not found" error at the connector's account check.
+- [x] Replace the Vercel token with Full Account scope; Vercel accepted the credential and exposed the NovexTrade project.
 
 # Administration
 - [x] Add verified NOWPayments credit adjustments with reference, review note, duplicate protection and atomic audit history; administrator unpaid-payment and wrong-owner rejection verified, 24 tests passed.
