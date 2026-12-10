@@ -1,5 +1,5 @@
 # Reliability
-- [ ] Reproduce and fix the dashboard crash shown on the deployed site, then verify signed-in dashboard loading.
+- [ ] Fix the Vercel dashboard crash: missing SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY server settings; local signed-in dashboard verified, but the connected Vercel account exposes no accessible project.
 
 # Administration
 - [x] Add verified NOWPayments credit adjustments with reference, review note, duplicate protection and atomic audit history; administrator unpaid-payment and wrong-owner rejection verified, 24 tests passed.
