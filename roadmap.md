@@ -1,3 +1,6 @@
+# Reliability
+- [ ] Reproduce and fix the dashboard crash shown on the deployed site, then verify signed-in dashboard loading.
+
 # Administration
 - [x] Add verified NOWPayments credit adjustments with reference, review note, duplicate protection and atomic audit history; administrator unpaid-payment and wrong-owner rejection verified, 24 tests passed.
 - [ ] Verify successful admin credit and wallet readback; blocked by no finished, uncredited NOWPayments deposit (existing settled deposits are already credited).
