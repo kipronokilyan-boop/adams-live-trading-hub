@@ -1,0 +1,5 @@
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.create_account_profile();
+INSERT INTO public.profiles (id, first_name, last_name, phone, country, timezone, marketing_opt_in, terms_accepted_at)
+SELECT u.id, left(coalesce(u.raw_user_meta_data->>'first_name',''),100), left(coalesce(u.raw_user_meta_data->>'last_name',''),100), left(coalesce(u.raw_user_meta_data->>'phone',''),30), left(coalesce(u.raw_user_meta_data->>'country',''),100), left(coalesce(u.raw_user_meta_data->>'timezone','UTC'),100), coalesce(u.raw_user_meta_data->>'marketing_opt_in','false')='true', CASE WHEN u.raw_user_meta_data->>'terms_accepted'='true' THEN u.created_at ELSE NULL END
+FROM auth.users u LEFT JOIN public.profiles p ON p.id=u.id WHERE p.id IS NULL;

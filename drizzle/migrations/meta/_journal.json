@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796926237984,
+      "tag": "0000_restore_profile_creation",
+      "breakpoints": true
+    }
+  ]
 }
