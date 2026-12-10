@@ -6,7 +6,7 @@ import { useAuthSession, useSignOut } from '@/components/auth-session';
 import { supabase } from '@/integrations/supabase/client';
 export const Route = createFileRoute('/_authenticated/account')({
   head: () => ({ meta: [{ title: 'Your Account | NovexTrade' }, { name: 'description', content: 'View your NovexTrade account details.' }, { property: 'og:title', content: 'Your Account | NovexTrade' }, { property: 'og:description', content: 'View your NovexTrade account details.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
-  loader: async () => { const { data, error } = await supabase.from('profiles').select('*').single(); if (error) throw error; return data; },
+  loader: async () => { const { data, error } = await supabase.from('profiles').select('*').maybeSingle(); if (error) throw error; return data ?? { first_name: null, last_name: null, phone: null, country: null, timezone: 'UTC' }; },
   component: Account,
 });
 function Account() {
