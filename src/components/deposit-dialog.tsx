@@ -6,7 +6,7 @@ import { CheckCircle2, Copy, Loader2, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { createDeposit, refreshDeposit } from '@/lib/deposits.functions';
-import { DEPOSIT_NETWORKS, statusLabel } from '@/lib/deposit-rules';
+import { DEPOSIT_NETWORKS, MIN_DEPOSIT_USD, statusLabel } from '@/lib/deposit-rules';
 import type { Tables } from '@/integrations/supabase/types';
 
 type Deposit = Tables<'crypto_deposits'>;
@@ -58,7 +58,7 @@ export function DepositDialog({ open, onOpenChange, initial }: { open: boolean; 
         <div role="radiogroup" aria-label="Deposit network" className="grid gap-2">
           {DEPOSIT_NETWORKS.map((n) => <Button key={n.code} type="button" variant="ghost" role="radio" aria-checked={currency === n.code} onClick={() => { setCurrency(n.code); setRequestId(crypto.randomUUID()); }} className={`h-auto justify-start whitespace-normal border p-3 text-left hover:bg-app-ink-text/10 ${currency === n.code ? 'border-app-accent bg-app-ink-text/5' : 'border-app-ink-muted/25'}`}><span><span className="block font-semibold">{n.label}</span><span className="block text-xs text-app-ink-muted">Network: {n.network}</span></span></Button>)}
         </div>
-        <label className="block text-sm">Deposit Amount <span className="text-app-ink-muted">(USD)</span><input required type="number" step="0.01" min="250" value={amount} onChange={(e) => { setAmount(e.target.value); setRequestId(crypto.randomUUID()); }} className="mt-2 w-full rounded-lg border border-app-ink-muted/30 bg-app-ink-text/5 p-3 text-app-ink-text" placeholder="250.00" /><span className="mt-1 block text-xs text-app-ink-muted">Minimum deposit: $250</span></label>
+        <label className="block text-sm">Deposit Amount <span className="text-app-ink-muted">(USD)</span><input required type="number" step="0.01" min={MIN_DEPOSIT_USD} value={amount} onChange={(e) => { setAmount(e.target.value); setRequestId(crypto.randomUUID()); }} className="mt-2 w-full rounded-lg border border-app-ink-muted/30 bg-app-ink-text/5 p-3 text-app-ink-text" placeholder={MIN_DEPOSIT_USD.toFixed(2)} /><span className="mt-1 block text-xs text-app-ink-muted">Minimum deposit: ${MIN_DEPOSIT_USD}</span></label>
         <Button type="submit" disabled={busy || !amount} className="w-full bg-app-accent text-app-ink hover:bg-app-accent/90">{busy ? <Loader2 className="animate-spin" /> : null}Generate Payment</Button>
       </form> : <div className="space-y-4">
         <div className="flex items-center justify-between gap-2"><div><p className="font-semibold">{network.label}</p><p className="text-xs text-app-ink-muted">Network: {network.network}</p></div><span className={`text-sm ${deposit.status === 'finished' ? 'text-app-up' : 'text-app-accent'}`}>{statusLabel(deposit.status)}</span></div>
